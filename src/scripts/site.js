@@ -2,7 +2,7 @@
 import { navigate, swapFunctions } from 'astro:transitions/client';
 import './flap-board.js';
 import { rewrite } from './rewrite.js';
-import { reduced, wait } from './util.js';
+import { reduced, wait, zoom } from './util.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -128,13 +128,14 @@ function showWord(w) {
 }
 /* beside the hovered word, kept inside the screen (it may overlap the faded text edge) */
 function placeImage(img, w) {
+  const z = zoom(); // rects/innerWidth are real px; style values are zoomed px
   const about = $('.about'), r = w.getBoundingClientRect();
   const textRight = about ? about.getBoundingClientRect().right : r.right;
-  const iw = img.offsetWidth, ih = img.offsetHeight;
+  const iw = img.offsetWidth * z, ih = img.offsetHeight * z;
   const left = Math.max(16, Math.min(textRight + 32, innerWidth - iw - 24));
-  const top = Math.max(16, Math.min(r.top + r.height / 2 - ih / 2, innerHeight - 40 - ih - 16));
-  img.style.left = left + 'px';
-  img.style.top = top + 'px';
+  const top = Math.max(16, Math.min(r.top + r.height / 2 - ih / 2, innerHeight - 40 * z - ih - 16));
+  img.style.left = left / z + 'px';
+  img.style.top = top / z + 'px';
 }
 function hideWord(w) {
   const about = $('.about'); if (about) about.classList.remove('faded');

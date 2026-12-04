@@ -1,7 +1,7 @@
 // <flap-board>: the page title as split-flap cells; also the playful navigation.
 // Cells are server-rendered; this element adds behaviour. State lives in the element, so it
 // survives client-side navigation (transition:persist).
-import { reduced, wait, DRUM, DRUM_NUM } from './util.js';
+import { reduced, wait, DRUM, DRUM_NUM, zoom } from './util.js';
 
 class FlapBoard extends HTMLElement {
   connectedCallback() {
@@ -72,7 +72,7 @@ class FlapBoard extends HTMLElement {
     const f = getComputedStyle(this.row);
     const cv = this._cv || (this._cv = document.createElement('canvas').getContext('2d'));
     cv.font = f.fontSize + ' ' + f.fontFamily;
-    const m = cv.measureText(w), cw = this.cells[0].getBoundingClientRect().width;
+    const m = cv.measureText(w), cw = this.cells[0].getBoundingClientRect().width / zoom();
     this.style.marginLeft = (m.actualBoundingBoxLeft - (cw - m.width) / 2 + 1) + 'px';
   }
 

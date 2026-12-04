@@ -6,6 +6,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; padding: 0; }
+/* desktop is designed to read at 115%: scale the whole page (mobile stays 1:1) */
+@media (min-width: 761px) { html { zoom: var(--zoom-desktop); } }
 body.site {
   background: var(--color-paper) url('/assets/paper-noise.svg');
   font-family: var(--font-sans);
