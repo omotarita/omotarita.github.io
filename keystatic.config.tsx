@@ -3,10 +3,12 @@ import { block } from '@keystatic/core/content-components';
 
 // Local (file) storage in dev; GitHub storage in production so edits made on the
 // live site are committed to the repo (which triggers a rebuild/deploy).
-const isProd = process.env.NODE_ENV === 'production';
+// Run `PUBLIC_KEYSTATIC_STORAGE=github npm run dev` once to create the GitHub App (see README).
+// This file also runs in the browser, so use import.meta.env (there is no `process` there).
+const useGithub = import.meta.env.PROD || import.meta.env.PUBLIC_KEYSTATIC_STORAGE === 'github';
 
 export default config({
-  storage: isProd
+  storage: useGithub
     ? { kind: 'github', repo: { owner: 'omotarita', name: 'omotarita.github.io' } }
     : { kind: 'local' },
 

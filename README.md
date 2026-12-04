@@ -28,8 +28,3 @@ In dev, Keystatic edits `src/content/posts/<slug>/index.mdx` directly. In produc
 - [ ] Gate `/keystatic*` and `/api/keystatic*` (magic-link login via Resend + D1, or Cloudflare Access).
 
 The sitemap (`/sitemap-index.xml`, with `/sitemap.xml` redirecting to it) is generated on every build, so every deploy refreshes it.
-
-## Design notes
-
-- Deviations from the spec: About text is 520px (not 780px) so hover images fit; posts open without the 120/240ms stagger.
-- Out of scope: dark mode and a single-post page. `src/pages/404.astro` is the not-found page.
