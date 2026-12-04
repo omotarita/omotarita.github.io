@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { LiveProvider, LiveEditor, LivePreview, LiveError } from 'react-live';
 import * as React from 'react';
 
-type Props = { language: 'html' | 'jsx'; code: string; editable?: boolean };
+type Props = { language: 'html' | 'jsx'; code: string; editable?: boolean; showCode?: boolean };
 
 const scope = {
   React,
@@ -16,8 +16,8 @@ const scope = {
   createContext: React.createContext,
 };
 
-export default function LiveCodeIsland({ language, code, editable = true }: Props) {
-  if (language === 'html') return <HtmlSnippet code={code} editable={editable} />;
+export default function LiveCodeIsland({ language, code, editable = true, showCode = true }: Props) {
+  if (language === 'html') return <HtmlSnippet code={code} editable={editable} showCode={showCode} />;
   return (
     <div className="live-code">
       <LiveProvider code={code.trim()} scope={scope} noInline={/render\(/.test(code)} enableTypeScript={false}>
@@ -25,13 +25,13 @@ export default function LiveCodeIsland({ language, code, editable = true }: Prop
           <LivePreview />
           <LiveError className="live-code-error" />
         </div>
-        <LiveEditor disabled={!editable} className="live-code-editor" />
+        {showCode && <LiveEditor disabled={!editable} className="live-code-editor" />}
       </LiveProvider>
     </div>
   );
 }
 
-function HtmlSnippet({ code, editable }: { code: string; editable: boolean }) {
+function HtmlSnippet({ code, editable, showCode }: { code: string; editable: boolean; showCode: boolean }) {
   const [src, setSrc] = useState(code);
   return (
     <div className="live-code">
@@ -44,7 +44,7 @@ function HtmlSnippet({ code, editable }: { code: string; editable: boolean }) {
           style={{ width: '100%', minHeight: 160, border: 0 }}
         />
       </div>
-      {editable ? (
+      {!showCode ? null : editable ? (
         <textarea
           className="live-code-editor live-code-textarea"
           value={src}

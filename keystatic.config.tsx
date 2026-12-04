@@ -67,6 +67,10 @@ export default config({
                   label: 'Let readers edit the code',
                   defaultValue: true,
                 }),
+                showCode: fields.checkbox({
+                  label: 'Show the code under the result',
+                  defaultValue: true,
+                }),
               },
             }),
           },

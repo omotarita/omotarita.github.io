@@ -1,5 +1,5 @@
 ---
 import LiveCodeIsland from './LiveCodeIsland';
-const { language = 'html', code = '', editable = true } = Astro.props;
+const { language = 'html', code = '', editable = true, showCode = true } = Astro.props;
 ---
-<LiveCodeIsland client:visible language={language} code={code} editable={editable} />
+<LiveCodeIsland client:visible language={language} code={code} editable={editable} showCode={showCode} />
