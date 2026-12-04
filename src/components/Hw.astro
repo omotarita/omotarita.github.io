@@ -1,0 +1,6 @@
+---
+// A hoverable word: letters wave to blue on hover; optional image / link.
+import Letters from './Letters.astro';
+const { text, image, href, icon } = Astro.props;
+---
+<button type="button" class="hw" aria-label={text} data-image={image} data-href={href}><Letters text={text} />{icon && <img src={icon} class="inline-icon" alt="" />}</button>

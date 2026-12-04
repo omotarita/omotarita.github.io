@@ -1,0 +1,5 @@
+---
+import { letters } from '../lib/letters';
+const { text } = Astro.props;
+---
+{letters(text).map((c, i) => <i aria-hidden="true" data-tw-atomic style={`--i:${i}`}>{c}</i>)}

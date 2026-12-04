@@ -1,0 +1,11 @@
+---
+const { page } = Astro.props;
+---
+<nav class="foot" aria-label="Site">
+  <a href="/" data-p="about" class={page === 'about' ? 'cur' : undefined}>About</a>
+  <a href="/blog" data-p="blog" class={page === 'blog' ? 'cur' : undefined}>Blog</a>
+  <span class="sep"></span>
+  <a href="https://github.com/omotarita">GitHub</a>
+  <a href="https://www.linkedin.com/in/omotaraedu">LinkedIn</a>
+  <a href="https://2centsonly.substack.com/">Substack</a>
+</nav>

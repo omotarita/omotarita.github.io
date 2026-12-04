@@ -1,0 +1,37 @@
+/* Design tokens for omotara.me. Single source of truth for colour, type, layout and motion. */
+:root {
+  --color-paper: #fefdfb;
+  --color-ink: #2c2c2c;
+  --color-grey: #6e6e6e;
+  --color-title: #555555;
+  --color-post-title: #5d5d5d;
+  --color-blue: #2a5bd7;
+  --color-date: #605e59;
+  --color-tile: #f6f4ef;
+  --color-hairline: #dddddd;
+  --color-divider: #cccccc;
+  --color-focus: #999999;
+  --color-stamp: #262626;
+
+  --alpha-date: 0.5;
+  --alpha-selection: 0.16;
+  --alpha-hairline-tile: 0.07;
+
+  --font-sans: 'General Sans', system-ui, sans-serif;
+  --font-serif: 'Minipax', Georgia, serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
+
+  --radius-flap: 3px;
+
+  --layout-text-width: 780px;
+  --layout-content-left: 250px;
+  --layout-sidebar-width: 210px;
+  --layout-footer-height: 40px;
+  --layout-wrap-padding-top: 70px;
+
+  --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --motion-word-wave-ms: 600ms;
+  --motion-word-wave-letter-delay-ms: 42ms;
+  --motion-word-wave-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-post-expand-ms: 600ms;
+}

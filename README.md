@@ -1,6 +1,6 @@
 # omotara.me
 
-Personal site: an About page and a blog. Built with [Astro](https://astro.build), with posts edited in [Keystatic](https://keystatic.com) and written in MDX, so posts can contain runnable HTML and JSX snippets.
+Personal site: an About page and a blog. [Astro](https://astro.build) + [Keystatic](https://keystatic.com) (posts are MDX, and can contain runnable HTML/JSX snippets).
 
 ## Develop
 
@@ -9,32 +9,28 @@ Needs Node 22 (`nvm use 22`).
 ```bash
 npm install
 npm run dev        # site at http://127.0.0.1:4321, editor at /keystatic
-npm run build      # production build (uses the Cloudflare adapter)
-npm run preview    # serve the production build
+npm run build      # production build (Cloudflare adapter)
 ```
 
-In dev, Keystatic reads and writes files directly (`src/content/posts/<slug>/index.mdx`). In production it uses GitHub: saving in the editor commits to the repo, which triggers a rebuild.
+In dev, Keystatic edits `src/content/posts/<slug>/index.mdx` directly. In production it commits to GitHub, which triggers a rebuild.
 
-## Writing posts
+## Where things are
 
-Open `/keystatic`, choose **Blog posts**, and use the **+** menu in the editor to insert a **Live code** block (HTML or JSX, optionally editable by readers). Plain fenced code blocks are highlighted but don't run.
+- `src/layouts/Base.astro`: the persistent shell (horse afterimage, flap board, footer). Navigation rewrites only `#doc` in place.
+- `src/scripts/`: `flap-board.js`, `rewrite.js` (delete-then-type; pace constants at the top), `site.js`.
+- `src/styles/`: `tokens.css` (design values), `site.css`.
+- `scripts/make-icons.mjs`: regenerates the favicon, touch icons and share image (`node scripts/make-icons.mjs`).
 
-## Layout
+## Before going live
 
-- `src/pages/index.astro`: About page. `src/pages/blog/index.astro`: blog accordion, rendered at build time.
-- `src/layouts/Base.astro`: shared head and sidebar.
-- `keystatic.config.tsx`: post fields and the `LiveCode` component.
-- `src/components/LiveCode*`: renders live snippets (HTML in a sandboxed iframe, JSX via `react-live`).
-- `public/`: `styles.css`, `hoverEffect.js`, images.
+- [ ] Cloudflare Pages project: build `npm run build`, output `dist`, Node 22, `nodejs_compat` flag.
+- [ ] Keystatic GitHub App, plus Pages env vars `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`. Test login and a save on the `*.pages.dev` preview.
+- [ ] Gate `/keystatic*` and `/api/keystatic*` (magic-link login via Resend + D1, or Cloudflare Access).
+- [ ] Point `omotara.me` at Cloudflare Pages; turn off GitHub Pages afterwards.
+- [ ] Regenerate `sitemap.xml` (still lists `omotarita.github.io`; `@astrojs/sitemap` would automate it).
 
-## To do before going live
+## Open design questions
 
-- [ ] Create a Cloudflare Pages project connected to this GitHub repo. Build command `npm run build`, output directory `dist`, Node 22, and the `nodejs_compat` compatibility flag.
-- [ ] Create the Keystatic GitHub App (run the Keystatic setup flow once), then set these Pages environment variables: `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`.
-- [ ] Test on the `*.pages.dev` preview: log in at `/keystatic`, edit a post, confirm a commit lands and the rebuild goes live. Confirm someone without repo write access can't save.
-- [ ] Admin login: magic link only (no GitHub sign-in screen). Plan: user enters omotarita@gmail.com at a login page, Resend emails a one-time link, a Cloudflare D1 table holds allowed users, single-use hashed tokens and sessions. After the link is clicked the server sets the cookies Keystatic's GitHub mode expects, using a fine-grained GitHub token limited to this repo (Contents: read/write). Open question: how to protect that token (keep it server-side only, short-lived session, rotate it). Gate `/keystatic*` and `/api/keystatic*` so nothing loads without a session. Needs a Resend account with `omotara.me` verified, and a D1 database.
-- [ ] Optional: put Cloudflare Access in front of `/keystatic*` and `/api/keystatic*` so the admin is gated before it loads.
-- [ ] Point `omotara.me` at Cloudflare Pages (DNS). The old GitHub Pages `CNAME` file was removed; turn off GitHub Pages for the repo once the cutover works.
-- [ ] Regenerate `sitemap.xml` (it still lists `omotarita.github.io` URLs). `@astrojs/sitemap` would do this automatically.
-- [ ] `data-highlight` attributes on the About page and the `hoverEffect.js` changes from the redesign are not wired up yet; port them if still wanted.
-- [ ] `hoverImages` is a post field but no page displays it yet.
+- Blue `#2a5bd7` and the font licences (Minipax, DM Mono, General Sans) need confirming.
+- Deviations from the spec: About text is 520px (not 780px) so hover images fit; posts open without the 120/240ms stagger.
+- Not designed yet: 404 page, single-post page, dark mode.

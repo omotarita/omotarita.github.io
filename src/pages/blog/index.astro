@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import LiveCode from '../../components/LiveCode.astro';
+import Letters from '../../components/Letters.astro';
 
 const entries = (await getCollection('posts')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
@@ -11,58 +12,24 @@ const posts = await Promise.all(
 );
 const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
-<Base title="Omotara's Blog">
-  <div class="main-content playfair-display-normal blog">
-    <h1 class="header">Blog</h1>
-    <div class="blog-posts">
-      {posts.map(({ entry, Content }) => (
-        <div class="post" id={entry.id}>
-          <h3 class="post-title">
-            <span class="copy-link" title="Copy link to post">🔗</span> {entry.data.title}
-            <span class="post-date">{fmt.format(entry.data.date)}</span>
+<Base page="blog" title="Omotara's Blog">
+  <div class="blog-posts">
+    {posts.map(({ entry, Content }) => (
+      <article class="post" id={entry.id} data-tw-block>
+        <div class="pt-row">
+          <h3 class="pt" role="button" tabindex="0" aria-expanded="false" aria-label={`${entry.data.title}, ${fmt.format(entry.data.date)}`}>
+            <span class="tt"><Letters text={entry.data.title} /></span><span class="pd">{fmt.format(entry.data.date)}</span>
           </h3>
-          <div class="post-content">
-            <Content components={{ LiveCode }} />
+          <button type="button" class="copy-link" aria-label="Copy link to post" title="Copy link to post">#</button>
+        </div>
+        <div class="pc" data-tw-skip>
+          <div class="pci">
+            <div class="in">
+              <Content components={{ LiveCode }} />
+            </div>
           </div>
         </div>
-      ))}
-    </div>
+      </article>
+    ))}
   </div>
 </Base>
-
-<script is:inline>
-  (function () {
-    const titles = document.querySelectorAll('.post-title');
-    const contents = document.querySelectorAll('.post-content');
-    titles.forEach((t) =>
-      t.addEventListener('click', function () {
-        contents.forEach((c) => c.classList.remove('visible'));
-        if (t.classList.contains('active')) {
-          titles.forEach((x) => x.classList.remove('active'));
-          history.replaceState(null, '', ' ');
-        } else {
-          titles.forEach((x) => x.classList.remove('active'));
-          t.classList.add('active');
-          history.replaceState(null, '', '#' + t.parentElement.id);
-          t.nextElementSibling.classList.add('visible');
-        }
-      })
-    );
-    document.querySelectorAll('.copy-link').forEach((l) =>
-      l.addEventListener('click', function (e) {
-        e.stopPropagation();
-        const id = this.closest('.post').id;
-        navigator.clipboard.writeText(location.origin + location.pathname + '#' + id);
-        this.textContent = '✔️';
-        setTimeout(() => (this.textContent = '🔗'), 4500);
-      })
-    );
-    if (location.hash) {
-      const target = document.getElementById(location.hash.slice(1));
-      if (target) {
-        target.querySelector('.post-title').click();
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  })();
-</script>

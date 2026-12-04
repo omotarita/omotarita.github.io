@@ -1,0 +1,147 @@
+@import './tokens.css';
+
+@font-face { font-family: 'General Sans'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/GeneralSans-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Minipax'; font-weight: 500; font-style: normal; font-display: swap; src: url('/fonts/Minipax-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/DMMono-Regular.woff2') format('woff2'); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+body.site {
+  background: var(--color-paper) url('/assets/paper-noise.svg');
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--color-ink);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+:where(body.site) :where(p, h1, h3) { margin: 0; }
+body.site ::selection { background: rgb(42 91 215 / var(--alpha-selection)); }
+:where(body.site) a { color: var(--color-blue); text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+/* the shell never cross-fades: the rewrite does the work */
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+
+/* intro: hide until JS has set the flaps blank and the text ready to type */
+html.intro .tw .board, html.intro #doc { visibility: hidden; }
+
+/* ---------- layout ---------- */
+.side { position: fixed; left: 0; top: 0; bottom: var(--layout-footer-height); width: var(--layout-sidebar-width); overflow: hidden; pointer-events: none; }
+.side svg { position: absolute; overflow: visible; left: var(--dl); bottom: var(--db); }
+.wrap {
+  position: fixed; left: 0; right: 0; top: 0; bottom: var(--layout-footer-height);
+  overflow-x: hidden; overflow-y: auto; overflow-anchor: none;
+  display: grid; grid-template-columns: min(var(--layout-text-width), 100%);
+  align-content: safe center;
+  padding: var(--layout-wrap-padding-top) 40px 24px var(--layout-content-left);
+}
+#doc { position: relative; }
+
+/* ---------- flap board ---------- */
+.tw {
+  display: block; position: relative; width: max-content; margin-bottom: 28px;
+  font-family: var(--font-mono), monospace; font-size: 48px; line-height: 1.2;
+  text-transform: uppercase; color: var(--color-title);
+  transition: margin-left 0.4s var(--motion-ease);
+}
+.tw .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); font-size: 1px; }
+.board { position: relative; display: flex; gap: 0.07em; height: 1.2em; }
+.fc { position: relative; width: 0.76em; height: 1.2em; text-align: center; cursor: pointer; outline: none; perspective: 560px; -webkit-tap-highlight-color: transparent; }
+.fc:focus-visible { outline: 1px solid var(--color-focus); outline-offset: 2px; }
+.fc.same { cursor: default; }
+.fc u { position: absolute; left: 0; right: 0; height: 0.6em; overflow: hidden; display: block; text-decoration: none; background: var(--color-tile); color: var(--color-title); }
+.fc u b { display: block; height: 1.2em; line-height: 1.2em; font-weight: 400; }
+.fc .t { top: 0; border-radius: var(--radius-flap) var(--radius-flap) 0 0; box-shadow: inset 0 -1px 0 rgb(0 0 0 / var(--alpha-hairline-tile)); }
+.fc .b { bottom: 0; border-radius: 0 0 var(--radius-flap) var(--radius-flap); }
+.fc .b b { margin-top: -0.6em; }
+.fc .fl { position: absolute; left: 0; right: 0; top: 0; height: 0.6em; z-index: 3; transform-origin: 50% 100%; transform-style: preserve-3d; pointer-events: none; }
+.fc .fl u { top: 0; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.fc .fl .ff { border-radius: var(--radius-flap) var(--radius-flap) 0 0; box-shadow: inset 0 -1px 0 rgb(0 0 0 / var(--alpha-hairline-tile)); }
+.fc .fl .fk { transform: rotateX(180deg); border-radius: 0 0 var(--radius-flap) var(--radius-flap); }
+.fc .fl .fk b { margin-top: -0.6em; }
+.fc.nudge { animation: nudge 0.35s ease; }
+@keyframes nudge { 30% { transform: translateX(-2px); } 60% { transform: translateX(2px); } }
+/* activation cue: blue wave */
+.board.cue1 .fc u b { animation: cwave 0.95s calc(var(--k) * 75ms) ease both; }
+@keyframes cwave { 0%, 100% { color: var(--color-title); } 40%, 60% { color: var(--color-blue); } }
+
+/* ---------- rewrite ---------- */
+.tw-off { display: none !important; }
+.tw-caret { display: inline-block; width: 2px; height: 1.05em; background: var(--color-blue); vertical-align: text-bottom; margin: 0 1px; animation: blink 0.55s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- about ---------- */
+.p { margin-bottom: 14px; text-align: justify; hyphens: auto; }
+.p.ind { padding-left: 10px; }
+.hw { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: default; text-align: inherit; }
+.hw[data-href] { cursor: pointer; }
+.hw:focus-visible { outline: 1px solid var(--color-focus); outline-offset: 2px; }
+.hw i, .pt .tt i { font-style: normal; color: var(--color-grey); transition: color var(--motion-word-wave-ms) var(--motion-word-wave-ease); transition-delay: calc(var(--i) * var(--motion-word-wave-letter-delay-ms)); }
+.pt .tt i { color: var(--color-post-title); }
+.hw:hover i, .hw.lit i, .hw:focus-visible i, .hw.hovered i, .pt:hover .tt i, .pt:focus-visible .tt i, .post.open .pt .tt i { color: var(--color-blue); }
+.about.faded .plain-copy, .about.faded .hw:not(.hovered) { opacity: 0.05; transition: opacity 0.2s; }
+.inline-icon { display: none; }
+.about { max-width: 520px; }
+.secret-image { display: none; position: fixed; z-index: 5; pointer-events: none; width: auto; max-width: 42vw; }
+.image-overlay { position: fixed; inset: 0; background: rgb(0 0 0 / 0.85); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.image-overlay img { max-width: 90vw; max-height: 85vh; object-fit: contain; }
+.overlay-close { position: absolute; top: 16px; right: 16px; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; padding: 8px; }
+
+/* ---------- blog ---------- */
+.post { margin-bottom: 4px; }
+.pt-row { position: relative; }
+.pt { font-family: var(--font-serif); font-weight: 500; font-size: 18px; line-height: 1.6; cursor: pointer; outline: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.pt .pd { font-family: var(--font-sans); font-size: 13px; color: rgb(96 94 89 / var(--alpha-date)); margin-left: 10px; }
+.pt:focus-visible .tt { outline: 1px solid var(--color-focus); outline-offset: 3px; }
+.copy-link { position: absolute; left: -22px; top: 0; height: 28.8px; display: flex; align-items: center; font: inherit; font-size: 13px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--color-date); opacity: var(--alpha-date); }
+.copy-link { transition: transform .25s var(--motion-ease), color .25s, opacity .25s; transform-origin: 50% 55%; }
+.copy-link:hover, .copy-link:focus-visible { opacity: 1; transform: rotate(-60deg); }
+.copy-link.copied { opacity: 1; color: var(--color-blue); }
+@media (prefers-reduced-motion: reduce) { .copy-link { transition: none; } .copy-link:hover, .copy-link:focus-visible { transform: none; } }
+.pc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--motion-post-expand-ms) var(--motion-ease); }
+.post.open .pc { grid-template-rows: 1fr; }
+.pci { overflow: hidden; min-height: 0; }
+.in { padding: 6px 0 18px; }
+.in > * { opacity: 0; transform: translateY(12px); transition: opacity 0.5s ease, transform 0.7s var(--motion-ease); }
+.post.open .in > * { opacity: 1; transform: none; }
+.in p { text-align: justify; hyphens: auto; max-width: 640px; margin-bottom: 14px; }
+.in img { max-width: 100%; height: auto; }
+
+/* live code snippets in posts */
+.live-code { margin: 1rem 0; border: 1px solid rgb(96 94 89 / 0.3); border-radius: 6px; overflow: hidden; font-family: var(--font-sans); }
+.live-code-preview { padding: 0.75rem; background: #fff; }
+.live-code-editor { display: block; width: 100%; margin: 0; padding: 0.75rem; border: 0; border-top: 1px solid rgb(96 94 89 / 0.3); background: #252525; color: #f1efe8; font: 0.8rem/1.5 var(--font-mono); overflow-x: auto; }
+.live-code-textarea { min-height: 8rem; resize: vertical; }
+.live-code-error { color: #b3261e; font: 0.8rem var(--font-mono); white-space: pre-wrap; }
+.in pre { background: #252525; color: #f1efe8; padding: 0.75rem; border-radius: 6px; overflow-x: auto; }
+
+/* ---------- footer ---------- */
+.foot { position: fixed; left: 0; right: 0; bottom: 0; height: var(--layout-footer-height); border-top: 1px solid var(--color-hairline); display: flex; align-items: center; gap: 22px; padding: 0 24px; font-size: 11px; line-height: 1; letter-spacing: 0.02em; }
+.foot a { color: var(--color-grey); }
+.foot a.cur { color: var(--color-ink); }
+.foot a:focus-visible { outline: 1px solid var(--color-focus); outline-offset: 3px; }
+.foot .sep { width: 1px; height: 10px; background: var(--color-divider); }
+
+/* ---------- small screens ---------- */
+@media (max-width: 960px) {
+  .inline-icon { display: inline-block; width: 24px; height: 24px; object-fit: cover; border-radius: 3px; vertical-align: middle; margin-left: 4px; }
+}
+@media (max-width: 760px) {
+  /* the horses run in a row across the top, fading to the right. Stamp size and overlap are fixed
+     (step = 46% of width, as on desktop); screen width only changes how many stamps are visible. */
+  .side { position: absolute; bottom: auto; width: 100%; height: 84px; }
+  .side svg { width: 84px; height: 71px; left: calc(14px + var(--i) * 39px); bottom: auto; top: calc(6px + var(--ds)); }
+  .wrap { top: 0; align-content: start; padding: 116px 20px 24px 30px; }
+  .copy-link { left: -18px; }
+  .tw { font-size: min(36px, 9vw); }
+}
+.post { margin-bottom: 4px; scroll-margin-top: 20px; }
+
+/* post bodies: General Sans is Regular only, so never fake bold */
+.in :where(h1, h2, h3, h4, h5, h6) { font-family: var(--font-serif); font-weight: 500; line-height: 1.4; margin: 1.2em 0 0.4em; font-size: 15px; }
+.in :where(strong, b) { font-weight: 400; }
+.in blockquote { margin: 1em 0; padding-left: 14px; border-left: 1px solid var(--color-divider); }

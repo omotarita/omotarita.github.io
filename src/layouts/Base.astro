@@ -1,25 +1,54 @@
 ---
+import { ClientRouter } from 'astro:transitions';
+import Afterimage from '../components/Afterimage.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/site.css';
+
 interface Props {
   title: string;
   description?: string;
-  bodyClass?: string;
+  page?: 'about' | 'blog';
 }
 const {
   title,
   description = 'Writing on creative technology, design, engineering, the world, and anything else.',
+  page = 'about',
 } = Astro.props;
+
+const PAGES = {
+  about: { word: 'About Me', href: '/' },
+  blog: { word: 'Blog', href: '/blog' },
+} as const;
+const other = page === 'about' ? 'blog' : 'about';
+const SIZE = 8; // flap cells: raise to the longest page title
+const pad = (w: string) => w.toUpperCase().padEnd(SIZE, ' ').slice(0, SIZE);
+const now = pad(PAGES[page].word);
+const next = pad(PAGES[other].word);
+const name = (ch: string) => (ch === ' ' ? 'blank' : ch);
+const cells = [...now].map((ch, k) => ({
+  ch,
+  k,
+  label:
+    ch === next[k]
+      ? `Flap ${k + 1}: ${name(ch)}, already matches`
+      : `Flap ${k + 1}: ${name(ch)}. Click to flip to ${name(next[k])}`,
+  same: ch === next[k],
+}));
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="/styles.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" href="/assets/ita-blog-apple-logo.png" />
-  <link rel="apple-touch-icon" href="/assets/ita-blog-apple-logo.png" />
+  <link rel="preload" href="/fonts/GeneralSans-Regular.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="/fonts/Minipax-Medium.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/DMMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#fefdfb" />
   <title>{title}</title>
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="Fy0saNP-TK6OKskj19EL-K9AimL2r8h8fKiyewKTJjw" />
@@ -27,24 +56,40 @@ const {
   <meta property="og:image" content="https://omotara.me/assets/ita-blog-share-image.png" />
   <meta name="twitter:image" content="https://omotara.me/assets/ita-blog-share-image.png" />
   <meta name="author" content="Omotara Edu" />
+  <script is:inline>
+    // hide the page until the intro (flaps spin in, text types) is ready; never for reduced motion
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('intro');
+      setTimeout(function () { document.documentElement.classList.remove('intro'); }, 4000);
+    }
+  </script>
+  <ClientRouter fallback="none" />
 </head>
-<body>
-  <div class="page-content">
-    <div class="sidebar">
-      <div class="sidebar-section red-hat-text-normal">
-        <span class="sidebar-label bold" style="font-weight: 600;">!</span>
-        <a href="/">About</a>
-        <a href="/blog">Blog</a>
+<body class="site" data-page={page}>
+  <div class="wrap" id="wrap" transition:persist="wrap">
+    <Afterimage />
+    <flap-board
+      class="tw"
+      data-now={PAGES[page].word}
+      data-other={PAGES[other].word}
+      data-other-href={PAGES[other].href}
+    >
+      <h1 class="sr">{PAGES[page].word}</h1>
+      <div class="board" role="group" aria-label="Page title flaps. Click a flap to flip it to the other page's letter.">
+        {cells.map((c) => (
+          <span class:list={['fc', { same: c.same }]} role="button" tabindex="0" data-ch={c.ch} style={`--k:${c.k}`} aria-label={c.label}>
+            <u class="t"><b>{c.ch}</b></u><u class="b"><b>{c.ch}</b></u>
+          </span>
+        ))}
       </div>
-      <div class="sidebar-section red-hat-text-normal">
-        <span class="sidebar-label">Socials</span>
-        <a href="https://github.com/omotarita">GitHub</a>
-        <a href="https://www.linkedin.com/in/omotaraedu">LinkedIn</a>
-        <a href="https://2centsonly.substack.com/">Substack</a>
-      </div>
-      <div class="sidebar-footer">Made by Omotara</div>
-    </div>
-    <slot />
+    </flap-board>
+    <main id="doc" data-title={PAGES[page].word} data-partner={PAGES[other].word} data-partner-href={PAGES[other].href}>
+      <slot />
+    </main>
   </div>
+  <div transition:persist="foot"><SiteFooter page={page} /></div>
+  <script>
+    import '../scripts/site.js';
+  </script>
 </body>
 </html>
