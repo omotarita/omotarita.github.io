@@ -1,6 +1,6 @@
 # omotara.me
 
-Personal site: an About page and a blog. [Astro](https://astro.build) + [Keystatic](https://keystatic.com) (posts are MDX, and can contain runnable HTML/JSX snippets).
+My personal site: an About page and a blog. [Astro](https://astro.build) + [Keystatic](https://keystatic.com) (posts are MDX, and can contain runnable HTML/JSX snippets).
 
 ## Develop
 
