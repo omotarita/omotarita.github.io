@@ -346,6 +346,9 @@ button {
 
 .post-title {
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
   color: #5d5d5d;
 }
 
@@ -383,3 +386,29 @@ button {
   cursor: pointer;
   font-size: 0.8rem;
 }
+
+/* Live code snippets in posts */
+.live-code {
+  margin: 1rem 0;
+  border: 1px solid rgba(96, 94, 89, 0.3);
+  border-radius: 6px;
+  overflow: hidden;
+  font-family: "Red Hat Text", sans-serif;
+}
+.live-code-preview { padding: 0.75rem; background: #fff; }
+.live-code-editor {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.75rem;
+  box-sizing: border-box;
+  border: 0;
+  border-top: 1px solid rgba(96, 94, 89, 0.3);
+  background: #252525;
+  color: #f1efe8;
+  font: 0.8rem/1.5 ui-monospace, Menlo, monospace;
+  overflow-x: auto;
+}
+.live-code-textarea { min-height: 8rem; resize: vertical; }
+.live-code-error { color: #b3261e; font: 0.8rem ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+.post-content pre { background: #252525; color: #f1efe8; padding: 0.75rem; border-radius: 6px; overflow-x: auto; }

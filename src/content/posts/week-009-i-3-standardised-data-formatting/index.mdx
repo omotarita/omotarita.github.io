@@ -1,0 +1,54 @@
+---
+title: 'Week 009: I <3 standardised data formatting'
+date: 2026-06-07
+hoverImages: []
+---
+This week, I remembered that this is **my** blog, and that I make the rules. I feel like I’ve subconsciously established a standard where each weeknote tries to teach something – which is cute, but unrealistic if I want to share weekly. This week, I don’t have anything to teach. So this weeknote is a lot less pointy than previous ones. It’s also more technical, but with lots of explanations to hand-hold.
+
+#### Building an RSS to HTML pipeline
+
+I’ve heard about RSS a few times since starting to blog, but I decided not to try to understand what it was (I couldn’t be bothered).
+
+For anyone interested, it’s basically a way to subscribe to blogs so you can get their content wherever you want it.
+
+![](/images/posts/week-009-i-3-standardised-data-formatting/screenshot-2026-06-07-at-15.42.41.jpg)
+
+There’s two parts to it. The first is the RSS feed, which is a long file that structures your content into a standard format (see mine above!). And the second is an RSS reader, which is the subscription bit – you give it the links to all the RSS feeds you’re interested in, and it pulls all the content into one neat page. So if you wanted to read my blog and a few others, all in the same place, RSS could do that for you.
+
+The reason I didn’t know about them (and why some of you might not either) is because the advent of popular blogging sites like Substack and Medium, and Facebook’s invention of the “social media feed”, preceded my blogging days. Before these three things existed, blogs were more likely to be published across various sites and domains, meaning you’d have to keep up with a number of different platforms to stay on top of your news. Now, if you’re a Substack user, most of the blogs you’ll discover will exist on that platform – and you won’t need to manage your subscription to their content, because the platform will do it for you, and surface new posts to your feed as they’re released.
+
+This was me. So I didn’t need to concern myself with RSS, really until this week.
+
+I encountered a situation where I needed some Medium-native content to be cross-referenced on another website – but Medium doesn’t do embeds 🍅.
+
+But it does make an RSS feed of all of its content! So I used that to effectively build my own embed. It was fun!
+
+1. I made a script using [fast-xml-parser](https://www.npmjs.com/package/fast-xml-parser) to parse the RSS file (which is written in a standardised XML format) to JSON
+2. I set it up as a [cron job](https://jasonet.co/posts/scheduled-actions/), running daily (to keep the JSON file truthful)
+3. Then on the other website, I had a really simple script that fetched the JSON, and rendered HTML ‘cards’ for its content.
+
+The end result was cute! Looked something like this:
+
+![](/images/posts/week-009-i-3-standardised-data-formatting/img_6257.jpg)
+
+My takeaway is that wherever there is a standardised data format, there will be a way to make it into what you want. And I love that. Thank you RSS.
+
+#### Coding or Programming
+
+I’m quite precious about my software engineering skills. The [route to getting them](https://medium.com/@omotarita/master-of-none-bachelor-of-all-23345f4c7b0d) wasn’t straightforward by any means – I earned my stripes through a toil of effort, intentionality and opportunity-gambling. Because I put in so much effort to get them, I worry **so** much about losing them. This fear has manifested in my insistence on taking a manual approach to engineering, wherever possible. I keep GitHub Copilot on snooze half the time, and I haven’t used Claude Code or Codex.
+
+One of my mentors recently suggested finding a way to learn with those tools. Instead of using them to program, he proposed using them to code, and learning from what they do. Appreciating the difference in these tactics requires understanding the difference between coding and programming, which Leslie Lamport captures beautifully in a simple proportional analogy.
+
+> “Coding is to programming what typing is to writing.”
+>
+> Leslie Lamport, at some point
+
+Programming is so much bigger than coding. Programming is the process of figuring out how to build a program to solve a problem – which is exactly the ‘skill’ I value. It’s about understanding a problem, proposing a solution, building it (which is where coding comes in), and sustaining it. Coding is also cool. I value it for the feeling of making something from nothing – for the ability to create something tangible with just words and declarations. It’s like magic to me (lol). But the feeling of solving someone’s problem is more magical.
+
+Coming to this realisation has opened me up to *maybe* trying some of these tools out, with a limited scope. So I would still have to understand the problem, design the solution architecture, decide on the paradigm I want to use – but then I’d work with a tool to write the code (in a way I can learn from). Let’s see how it goes.
+
+![](/images/posts/week-009-i-3-standardised-data-formatting/image-kelela.jpg)
+
+I’ve enjoyed 2012 [Azealia Banks](https://open.spotify.com/track/5BsGmbPJyupA70FlD7NtbS?si=00336edc99dd4316)\*, and 2017 [Kelela](https://open.spotify.com/track/1JblDE7lQlw09HD3vm2YyZ?si=253defb3f4504539) since then was now, but the music hits different now I’m starting to experience (some) of the things they were. Soundtrack to a grownish, brokeish Friday night.
+
+\*My enjoyment of Azealia Banks is quite [limited now](https://www.reddit.com/r/azealiabanks/comments/1th4gcg/explain_to_me_like_im_five_the_azealia_banks_lore/) lol.
