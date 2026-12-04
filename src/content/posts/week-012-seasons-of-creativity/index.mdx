@@ -25,8 +25,6 @@ When I got home, I worked on some bits for my friend's apps. I'm still in the re
 // Self-contained: one default export, styles and textures included, no dependencies beyond React.
 // Usage: import SpanishCards from &#x22;./SpanishCards.jsx&#x22;;  <SpanishCards />   (optional: <SpanishCards time={20} />)
 
-import { useState, useEffect, useRef } from &#x22;react&#x22;;
-
 // ---- content and settings ----
 const TIME = 30;          // seconds per card (override with the `time` prop)
 const STAMP_HOLD = 1200;  // ms a stamped card stays up before it moves on
@@ -294,7 +292,7 @@ function stepSort(st, easier) {
 
 const ALL = QUESTIONS.map((_, i) => i);
 
-export default function SpanishCards({ time = TIME }) {
+function SpanishCards({ time = TIME }) {
   const [phase, setPhase] = useState(&#x22;play&#x22;); // play → compare → challenge
   const [order, setOrder] = useState(ALL);
   const [answers, setAnswers] = useState({});
@@ -387,8 +385,11 @@ export default function SpanishCards({ time = TIME }) {
     </section>
   );
 }
+
+render(<SpanishCards />);
 "
   editable={false}
+  showCode={false}
 />
 
 For the edtech app, I'm feeling very inspired by these [efficient sort algorithm](https://vm.tiktok.com/ZN8xV1tBC/) videos on TikTok. I love how they make it feel fun to sort things – Beli (the restaurant review app) uses a similar approach for rating places. I'm thinking something like that could be a really fun way to help learners self-declare and own where they're at with the things they're studying. It could even be a fun way to find friends focusing on the same things, and maybe even form study groups around them!
