@@ -48,7 +48,7 @@ function show(streams, carets, frac) {
 const TYPE_CPS = 180;
 const TYPE_MIN_MS = 900;
 const TYPE_MAX_MS = 3500;
-const MAX_FRAME_MS = 40; // a hitch (e.g. while loading) slows typing slightly instead of skipping text
+const MAX_FRAME_MS = 100; // a hitch (e.g. while loading) slows typing slightly instead of skipping text
 
 /* Type 0 -> 1 at a steady pace. Progress accumulates per frame, so characters land evenly. */
 function type(streams, carets) {

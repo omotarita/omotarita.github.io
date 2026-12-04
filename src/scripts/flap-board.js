@@ -1,7 +1,7 @@
 // <flap-board>: the page title as split-flap cells; also the playful navigation.
 // Cells are server-rendered; this element adds behaviour. State lives in the element, so it
 // survives client-side navigation (transition:persist).
-import { reduced, wait, DRUM } from './util.js';
+import { reduced, wait, DRUM, DRUM_NUM } from './util.js';
 
 class FlapBoard extends HTMLElement {
   connectedCallback() {
@@ -95,8 +95,11 @@ class FlapBoard extends HTMLElement {
     const w = this.pad(word);
     await Promise.all(this.cells.map(async (c, k) => {
       await wait(k * stagger);
-      let i = DRUM.indexOf(c.dataset.ch); const j = DRUM.indexOf(w[k]);
-      while (i !== j) { i = (i + 1) % DRUM.length; await this.flip(c, DRUM[i]); }
+      /* letters-only moves keep the A-Z drum; digits get their own stretch of drum */
+      const drum = /\d/.test(c.dataset.ch + w[k]) ? DRUM_NUM : DRUM;
+      let i = drum.indexOf(c.dataset.ch); const j = drum.indexOf(w[k]);
+      if (j < 0 || i < 0) { if (c.dataset.ch !== w[k]) await this.flip(c, w[k]); return; } // unsupported character: never loop
+      while (i !== j) { i = (i + 1) % drum.length; await this.flip(c, drum[i]); }
     }));
   }
 

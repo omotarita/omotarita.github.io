@@ -175,6 +175,25 @@ document.addEventListener('mouseout', (e) => {
   hideWord(w);
 });
 
+/* "copied" sparkles out along an arc above the #: decorative only (the button's aria-label carries the message) */
+function sparkle(row) {
+  if (reduced() || !row) return;
+  row.querySelector('.sparkle')?.remove();
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'sparkle');
+  svg.setAttribute('viewBox', '0 0 40 24');
+  svg.setAttribute('aria-hidden', 'true');
+  const word = 'copied';
+  svg.innerHTML = '<path id="sp-arc" d="M 5 22 Q 20 -2 35 22" fill="none"/>'
+    + '<text><textPath href="#sp-arc" startOffset="50%" text-anchor="middle">'
+    + [...word].map((ch, j) => `<tspan style="--j:${j}">${ch}</tspan>`).join('') + '</textPath></text>'
+    + [[4, 16, 0], [13, 6, 1], [27, 6, 2], [36, 16, 3]]
+      .map(([x, y, j]) => `<path class="st" style="--j:${j}" d="M${x} ${y - 1} L${x + .3} ${y - .3} L${x + 1} ${y} L${x + .3} ${y + .3} L${x} ${y + 1} L${x - .3} ${y + .3} L${x - 1} ${y} L${x - .3} ${y - .3} Z"/>`).join('');
+  row.appendChild(svg);
+  setTimeout(() => svg.remove(), 1600);
+}
+
 document.addEventListener('click', (e) => {
   const t = e.target.closest ? e.target : e.target.parentElement;
   const pt = t.closest('.pt');
@@ -184,6 +203,7 @@ document.addEventListener('click', (e) => {
     const id = cl.closest('.post').id;
     navigator.clipboard.writeText(location.origin + location.pathname + '#' + id);
     cl.classList.add('copied');
+    sparkle(cl.closest('.pt-row'));
     cl.setAttribute('aria-label', 'Link copied');
     clearTimeout(cl._t);
     cl._t = setTimeout(() => {

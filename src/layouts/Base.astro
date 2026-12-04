@@ -7,17 +7,20 @@ import '../styles/site.css';
 interface Props {
   title: string;
   description?: string;
-  page?: 'about' | 'blog';
+  page?: 'about' | 'blog' | 'notfound';
+  noindex?: boolean;
 }
 const {
   title,
   description = 'Writing on creative technology, design, engineering, the world, and anything else.',
   page = 'about',
+  noindex = false,
 } = Astro.props;
 
 const PAGES = {
   about: { word: 'About Me', href: '/' },
   blog: { word: 'Blog', href: '/blog' },
+  notfound: { word: '404', href: '/404' },
 } as const;
 const other = page === 'about' ? 'blog' : 'about';
 const SIZE = 8; // flap cells: raise to the longest page title
@@ -50,7 +53,7 @@ const cells = [...now].map((ch, k) => ({
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#fefdfb" />
   <title>{title}</title>
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
   <meta name="google-site-verification" content="Fy0saNP-TK6OKskj19EL-K9AimL2r8h8fKiyewKTJjw" />
   <meta name="description" content={description} />
   <meta property="og:image" content="https://omotara.me/assets/ita-blog-share-image.png" />

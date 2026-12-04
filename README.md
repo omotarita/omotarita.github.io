@@ -26,11 +26,10 @@ In dev, Keystatic edits `src/content/posts/<slug>/index.mdx` directly. In produc
 - [ ] Cloudflare Pages project: build `npm run build`, output `dist`, Node 22, `nodejs_compat` flag.
 - [ ] Keystatic GitHub App, plus Pages env vars `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`. Test login and a save on the `*.pages.dev` preview.
 - [ ] Gate `/keystatic*` and `/api/keystatic*` (magic-link login via Resend + D1, or Cloudflare Access).
-- [ ] Point `omotara.me` at Cloudflare Pages; turn off GitHub Pages afterwards.
-- [ ] Regenerate `sitemap.xml` (still lists `omotarita.github.io`; `@astrojs/sitemap` would automate it).
 
-## Open design questions
+The sitemap (`/sitemap-index.xml`, with `/sitemap.xml` redirecting to it) is generated on every build, so every deploy refreshes it.
 
-- Blue `#2a5bd7` and the font licences (Minipax, DM Mono, General Sans) need confirming.
+## Design notes
+
 - Deviations from the spec: About text is 520px (not 780px) so hover images fit; posts open without the 120/240ms stagger.
-- Not designed yet: 404 page, single-post page, dark mode.
+- Out of scope: dark mode and a single-post page. `src/pages/404.astro` is the not-found page.

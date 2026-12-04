@@ -98,10 +98,19 @@ html.intro .tw .board, html.intro #doc { visibility: hidden; }
 .pt .pd { font-family: var(--font-sans); font-size: 13px; color: rgb(96 94 89 / var(--alpha-date)); margin-left: 10px; }
 .pt:focus-visible .tt { outline: 1px solid var(--color-focus); outline-offset: 3px; }
 .copy-link { position: absolute; left: -22px; top: 0; height: 28.8px; display: flex; align-items: center; font: inherit; font-size: 13px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--color-date); opacity: var(--alpha-date); }
-.copy-link { transition: transform .25s var(--motion-ease), color .25s, opacity .25s; transform-origin: 50% 55%; }
-.copy-link:hover, .copy-link:focus-visible { opacity: 1; transform: rotate(-60deg); }
+.copy-link { transition: color .25s, opacity .25s; }
+.copy-link:hover, .copy-link:focus-visible { opacity: 1; animation: hash-bounce .45s var(--motion-ease); }
 .copy-link.copied { opacity: 1; color: var(--color-blue); }
-@media (prefers-reduced-motion: reduce) { .copy-link { transition: none; } .copy-link:hover, .copy-link:focus-visible { transform: none; } }
+@keyframes hash-bounce { 0% { transform: translateY(0); } 35% { transform: translateY(-4px); } 65% { transform: translateY(1px); } 100% { transform: translateY(0); } }
+/* "copied" sparkles out along an arc above the # */
+.sparkle { position: absolute; left: -38px; top: -3px; width: 40px; height: 24px; overflow: visible; pointer-events: none; color: var(--color-blue); animation: sparkle-out 1.5s ease forwards; }
+.sparkle text { font: 7.5px var(--font-sans); fill: currentColor; letter-spacing: .02em; }
+.sparkle tspan { opacity: 0; animation: letter-in .45s var(--motion-ease) forwards; animation-delay: calc(var(--j) * 40ms); }
+.sparkle .st { fill: currentColor; opacity: 0; transform-box: fill-box; transform-origin: center; animation: twinkle .6s ease-out forwards; animation-delay: calc(100ms + var(--j) * 80ms); }
+@keyframes letter-in { 0% { opacity: 0; filter: blur(2px); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; } }
+@keyframes twinkle { 0% { opacity: 0; transform: scale(0) rotate(0); } 40% { opacity: 1; transform: scale(1.1) rotate(45deg); } 100% { opacity: 0; transform: scale(.2) rotate(90deg); } }
+@keyframes sparkle-out { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .copy-link:hover, .copy-link:focus-visible { animation: none; } .sparkle { display: none; } }
 .pc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--motion-post-expand-ms) var(--motion-ease); }
 .post.open .pc { grid-template-rows: 1fr; }
 .pci { overflow: hidden; min-height: 0; }
@@ -137,6 +146,7 @@ html.intro .tw .board, html.intro #doc { visibility: hidden; }
   .side svg { width: 84px; height: 71px; left: calc(14px + var(--i) * 39px); bottom: auto; top: calc(6px + var(--ds)); }
   .wrap { top: 0; align-content: start; padding: 116px 20px 24px 30px; }
   .copy-link { left: -18px; }
+  .sparkle { left: -34px; }
   .tw { font-size: min(36px, 9vw); }
 }
 .post { margin-bottom: 4px; scroll-margin-top: 20px; }
