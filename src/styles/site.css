@@ -144,9 +144,7 @@ html.intro .tw .board, html.intro #doc { visibility: hidden; }
      (step = 46% of width, as on desktop); screen width only changes how many stamps are visible. */
   .side { position: absolute; bottom: auto; width: 100%; height: 84px; }
   .side svg { width: 84px; height: 71px; left: calc(14px + var(--i) * 39px); bottom: auto; top: calc(6px + var(--ds)); }
-  .wrap { top: 0; align-content: start; padding: 116px 20px 24px 30px; }
-  .copy-link { left: -18px; }
-  .sparkle { left: -34px; }
+  .wrap { top: 0; align-content: start; padding: 116px 20px 24px 38px; }
   .tw { font-size: min(36px, 9vw); }
 }
 .post { margin-bottom: 4px; scroll-margin-top: 20px; }
