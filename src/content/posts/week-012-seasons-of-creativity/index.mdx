@@ -37,53 +37,53 @@ const INK = &#x22;#2c2c2c&#x22;;
 // A typed answer counts if it equals one of `answers`, or starts with one followed by a space
 // (so &#x22;me llamo Ita&#x22; matches &#x22;me llamo&#x22;).
 const QUESTIONS = [
-{ label: &#x22;Greeting&#x22;,         prompt: &#x22;My name is&#x22;, type: &#x22;text&#x22;,   answers: [&#x22;me llamo&#x22;, &#x22;mi nombre es&#x22;] },
-{ label: &#x22;Gender & article&#x22;, prompt: &#x22;___ casa&#x22;,   type: &#x22;choice&#x22;, options: [&#x22;el&#x22;, &#x22;la&#x22;], answers: [&#x22;la&#x22;] },
-{ label: &#x22;Ser vs estar&#x22;,     prompt: &#x22;I am&#x22;,       type: &#x22;text&#x22;,   answers: [&#x22;soy&#x22;, &#x22;estoy&#x22;, &#x22;yo soy&#x22;, &#x22;yo estoy&#x22;] },
-{ label: &#x22;Numbers&#x22;,          prompt: &#x22;11&#x22;,         type: &#x22;text&#x22;,   answers: [&#x22;once&#x22;] },
-{ label: &#x22;Present tense&#x22;,    prompt: &#x22;I talk&#x22;, hint: &#x22;hablar&#x22;, type: &#x22;text&#x22;, answers: [&#x22;hablo&#x22;, &#x22;yo hablo&#x22;] },
+  { label: &#x22;Greeting&#x22;,         prompt: &#x22;My name is&#x22;, type: &#x22;text&#x22;,   answers: [&#x22;me llamo&#x22;, &#x22;mi nombre es&#x22;] },
+  { label: &#x22;Gender & article&#x22;, prompt: &#x22;___ casa&#x22;,   type: &#x22;choice&#x22;, options: [&#x22;el&#x22;, &#x22;la&#x22;], answers: [&#x22;la&#x22;] },
+  { label: &#x22;Ser vs estar&#x22;,     prompt: &#x22;I am&#x22;,       type: &#x22;text&#x22;,   answers: [&#x22;soy&#x22;, &#x22;estoy&#x22;, &#x22;yo soy&#x22;, &#x22;yo estoy&#x22;] },
+  { label: &#x22;Numbers&#x22;,          prompt: &#x22;11&#x22;,         type: &#x22;text&#x22;,   answers: [&#x22;once&#x22;] },
+  { label: &#x22;Present tense&#x22;,    prompt: &#x22;I talk&#x22;, hint: &#x22;hablar&#x22;, type: &#x22;text&#x22;, answers: [&#x22;hablo&#x22;, &#x22;yo hablo&#x22;] },
 ];
 
 // light shade (card) + deep shade (type, frame) for each card
 const PALETTE = [
-{ c: &#x22;#f7cfc2&#x22;, d: &#x22;#c8432b&#x22; },
-{ c: &#x22;#cfd8f4&#x22;, d: &#x22;#2a5bd7&#x22; },
-{ c: &#x22;#f6e1a9&#x22;, d: &#x22;#a87400&#x22; },
-{ c: &#x22;#c6e4d2&#x22;, d: &#x22;#17845a&#x22; },
-{ c: &#x22;#f1cfe3&#x22;, d: &#x22;#b2347f&#x22; },
+  { c: &#x22;#f7cfc2&#x22;, d: &#x22;#c8432b&#x22; },
+  { c: &#x22;#cfd8f4&#x22;, d: &#x22;#2a5bd7&#x22; },
+  { c: &#x22;#f6e1a9&#x22;, d: &#x22;#a87400&#x22; },
+  { c: &#x22;#c6e4d2&#x22;, d: &#x22;#17845a&#x22; },
+  { c: &#x22;#f1cfe3&#x22;, d: &#x22;#b2347f&#x22; },
 ];
 
 // where each card's stamp lands (% of card), its angle and which way the ink fades
 const STAMPS = [
-{ l: 34, t: 50, r: -11, fade: &#x22;to right&#x22; },
-{ l: 26, t: 56, r: 8,   fade: &#x22;to left&#x22; },
-{ l: 30, t: 44, r: -5,  fade: &#x22;to bottom&#x22; },
-{ l: 27, t: 50, r: 13,  fade: &#x22;to top&#x22; },
-{ l: 36, t: 60, r: -15, fade: &#x22;to right&#x22; },
+  { l: 34, t: 50, r: -11, fade: &#x22;to right&#x22; },
+  { l: 26, t: 56, r: 8,   fade: &#x22;to left&#x22; },
+  { l: 30, t: 44, r: -5,  fade: &#x22;to bottom&#x22; },
+  { l: 27, t: 50, r: 13,  fade: &#x22;to top&#x22; },
+  { l: 36, t: 60, r: -15, fade: &#x22;to right&#x22; },
 ];
 const TILT = [-1.2, 2.4, -3.2, 3.6, -2];
 
 const clean = s => (s || &#x22;&#x22;).toLowerCase().replace(/[.,!?¡¿]+/g, &#x22; &#x22;).replace(/\s+/g, &#x22; &#x22;).trim();
 const isRight = (q, input) => {
-const a = clean(input);
-return q.answers.some(x => a === x || a.startsWith(x + &#x22; &#x22;));
+  const a = clean(input);
+  return q.answers.some(x => a === x || a.startsWith(x + &#x22; &#x22;));
 };
 
 // ---- textures (SVG noise as data URIs) ----
 const svgUrl = f => `url(&#x22;data:image/svg+xml,${encodeURIComponent(
-`<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'>${f}<rect width='100%' height='100%' filter='url(#n)'/></svg>`)}&#x22;)`;
+  `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'>${f}<rect width='100%' height='100%' filter='url(#n)'/></svg>`)}&#x22;)`;
 const TEXTURES = {
-&#x22;--sq-paper&#x22;: svgUrl(`<filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.42  0 0 0 0 0.38  0.4 0 0 0 -0.17'/></filter>`),
-&#x22;--sq-fleck&#x22;: svgUrl(`<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='19' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.22  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 5 -2.85'/><feComponentTransfer><feFuncA type='discrete' tableValues='0 0 0 .26'/></feComponentTransfer></filter>`),
-&#x22;--sq-wear&#x22;: svgUrl(`<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.1'/></filter>`),
+  &#x22;--sq-paper&#x22;: svgUrl(`<filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.42  0 0 0 0 0.38  0.4 0 0 0 -0.17'/></filter>`),
+  &#x22;--sq-fleck&#x22;: svgUrl(`<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='19' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.22  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 5 -2.85'/><feComponentTransfer><feFuncA type='discrete' tableValues='0 0 0 .26'/></feComponentTransfer></filter>`),
+  &#x22;--sq-wear&#x22;: svgUrl(`<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.1'/></filter>`),
 };
 
 // ---- styles, all scoped under .sq ----
 const CSS = `
 @import url(&#x22;https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600;700&display=swap&#x22;);
 .sq{--bg:#f6f4ef;--ink:#2c2c2c;--grey:#6e6e6e;--stamp:#262626;--ease:cubic-bezier(.2,.7,.2,1);
-position:relative;height:clamp(620px,100svh,800px);overflow:hidden;isolation:isolate;
-background:var(--bg) var(--sq-paper);color:var(--ink);font:14px/1.55 &#x22;Spline Sans Mono&#x22;,ui-monospace,monospace}
+  position:relative;height:clamp(620px,100svh,800px);overflow:hidden;isolation:isolate;
+  background:var(--bg) var(--sq-paper);color:var(--ink);font:14px/1.55 &#x22;Spline Sans Mono&#x22;,ui-monospace,monospace}
 .sq *{box-sizing:border-box;min-width:0}
 .sq button,.sq input{font:inherit;color:inherit}
 .sq .line{position:absolute;inset:0 0 auto 0;width:100%;height:80px;display:block}
@@ -91,7 +91,7 @@ background:var(--bg) var(--sq-paper);color:var(--ink);font:14px/1.55 &#x22;Splin
 .sq .head small{display:block;margin-top:8px;font-size:11px;letter-spacing:.2em;color:var(--grey);font-weight:400}
 .sq .stack{position:absolute;left:50%;top:54%;width:min(300px,72vw);aspect-ratio:5/7;transform:translate(-50%,-50%)}
 .sq .card{position:absolute;inset:0;border-radius:10px;background-color:var(--c);background-image:var(--sq-paper),var(--sq-fleck);background-size:300px,220px;
-box-shadow:0 0 0 1px color-mix(in srgb,var(--d) 14%,transparent);transition:transform .65s var(--ease),opacity .45s var(--ease);will-change:transform}
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--d) 14%,transparent);transition:transform .65s var(--ease),opacity .45s var(--ease);will-change:transform}
 .sq .card.swapping{transition:none}
 .sq .card:not(.front):not(.pick){pointer-events:none}
 .sq .card.pick{cursor:pointer}
@@ -115,16 +115,16 @@ box-shadow:0 0 0 1px color-mix(in srgb,var(--d) 14%,transparent);transition:tran
 .sq .chip.off{opacity:.3}
 .sq .chip:disabled{cursor:default}
 .sq .stamp{position:absolute;z-index:3;pointer-events:none;color:var(--stamp);border:4px double currentColor;border-radius:6px;padding:4px 12px 3px;
-font-size:20px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;mix-blend-mode:multiply;
--webkit-mask-image:var(--sq-wear),linear-gradient(var(--fade),#000 35%,rgba(0,0,0,.45));mask-image:var(--sq-wear),linear-gradient(var(--fade),#000 35%,rgba(0,0,0,.45));
--webkit-mask-composite:source-in;mask-composite:intersect;-webkit-mask-size:180px,100%;mask-size:180px,100%;
-animation:sq-thud .42s cubic-bezier(.3,1.4,.5,1) both}
+  font-size:20px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;mix-blend-mode:multiply;
+  -webkit-mask-image:var(--sq-wear),linear-gradient(var(--fade),#000 35%,rgba(0,0,0,.45));mask-image:var(--sq-wear),linear-gradient(var(--fade),#000 35%,rgba(0,0,0,.45));
+  -webkit-mask-composite:source-in;mask-composite:intersect;-webkit-mask-size:180px,100%;mask-size:180px,100%;
+  animation:sq-thud .42s cubic-bezier(.3,1.4,.5,1) both}
 .sq .stamp.ok{font-size:22px}
 .sq .stamp.still{animation:none;opacity:.8;transform:rotate(var(--r))}
 .sq .challenge{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:28px;animation:sq-rise .8s var(--ease) both}
 .sq .float{animation:sq-hover 6.5s ease-in-out infinite}
 .sq .cc{--d:var(--ink);width:min(300px,72vw);aspect-ratio:5/7;border-radius:10px;background:#fefdfb;background-image:var(--sq-paper),var(--sq-fleck);background-size:300px,220px;
-box-shadow:0 0 0 1px rgba(0,0,0,.08);display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto 1fr auto;column-gap:18px;padding:26px 24px 22px 22px;position:relative}
+  box-shadow:0 0 0 1px rgba(0,0,0,.08);display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto 1fr auto;column-gap:18px;padding:26px 24px 22px 22px;position:relative}
 .sq .cc .label{grid-row:2 / 3;align-self:start}
 .sq .cc ol{grid-column:2;grid-row:1 / 3;list-style:none;margin:0;padding:4px 0 0;display:grid;align-content:start}
 .sq .cc li{display:grid;grid-template-columns:10px 1fr;gap:12px;align-items:stretch}
@@ -151,244 +151,244 @@ const calm = () => typeof window !== &#x22;undefined&#x22; && window.matchMedia(
 
 // one continuous loop: out and down to one side, curving up and round behind the stack
 function swapFrames(id, dir) {
-const a = rest(0, id), b = rest(4, id), out = [];
-for (let k = 0; k <= 36; k++) {
-const s = ease(k / 36), arc = Math.sin(Math.PI * s);
-out.push({ transform: tf({
-x: a.x + (b.x - a.x) * s,
-y: a.y + (b.y - a.y) * s + 46 * Math.sin(2 * Math.PI * s),
-r: a.r + (b.r - a.r) * s + dir * 10 * arc,
-s: a.s + (b.s - a.s) * s - 0.02 * arc,
-}, dir * 92 * arc) });
-}
-return out;
+  const a = rest(0, id), b = rest(4, id), out = [];
+  for (let k = 0; k <= 36; k++) {
+    const s = ease(k / 36), arc = Math.sin(Math.PI * s);
+    out.push({ transform: tf({
+      x: a.x + (b.x - a.x) * s,
+      y: a.y + (b.y - a.y) * s + 46 * Math.sin(2 * Math.PI * s),
+      r: a.r + (b.r - a.r) * s + dir * 10 * arc,
+      s: a.s + (b.s - a.s) * s - 0.02 * arc,
+    }, dir * 92 * arc) });
+  }
+  return out;
 }
 
 // ---- timer: a hairline of ink that wears away, shedding fine dots ----
 function TimerLine({ duration, runKey, paused, onDone }) {
-const ref = useRef(null), done = useRef(onDone), hold = useRef(paused);
-done.current = onDone; hold.current = paused;
-useEffect(() => {
-const cv = ref.current, ctx = cv.getContext(&#x22;2d&#x22;);
-const dpr = Math.min(2, window.devicePixelRatio || 1);
-let W = 0, H = 0, raf, last = performance.now(), owed = 0, elapsed = 0, fired = false, outAt = null;
-const size = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-size();
-const lineRO = new ResizeObserver(size); lineRO.observe(cv);
-const still = calm(), dust = [], y = 36;
-const frame = now => {
-const dt = Math.min(0.1, (now - last) / 1000); last = now;
-const x0 = 28, len = W - 56;
-if (!hold.current) elapsed += dt;
-const left = Math.max(0, 1 - elapsed / duration);
-if (!hold.current && left > 0) owed += dt * DOTS;
-if (!still) while (owed >= 1) {
-owed -= 1;
-dust.push({ x: x0 + len * left + Math.random() * 6, y: y + (Math.random() - .5) * 1.5,
-vx: 3 + Math.random() * 10, vy: -4 - Math.random() * 10,
-r: .35 + Math.random() * .45, life: 0, max: .5 + Math.random() * .6 });
-}
-owed = Math.min(owed, 1);
-ctx.clearRect(0, 0, W, H);
-ctx.fillStyle = INK;
-if (left > 0) ctx.fillRect(x0, y - .5, len * left, 1);
-else if (outAt === null) outAt = now;
-for (let i = dust.length - 1; i >= 0; i--) {
-const d = dust[i]; d.life += dt;
-if (d.life > d.max) { dust.splice(i, 1); continue; }
-d.x += d.vx * dt; d.y += d.vy * dt; d.vx *= .99; d.vy *= .985;
-ctx.globalAlpha = .85 * (1 - d.life / d.max);
-ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 7); ctx.fill();
-}
-ctx.globalAlpha = 1;
-if (outAt !== null && !fired && now - outAt > 500) { fired = true; done.current(); }
-raf = requestAnimationFrame(frame);
-};
-raf = requestAnimationFrame(frame);
-return () => { cancelAnimationFrame(raf); lineRO.disconnect(); };
-}, [runKey, duration]);
-return <canvas ref={ref} className=&#x22;line&#x22; role=&#x22;img&#x22; aria-label=&#x22;Time left for this card&#x22; />;
+  const ref = useRef(null), done = useRef(onDone), hold = useRef(paused);
+  done.current = onDone; hold.current = paused;
+  useEffect(() => {
+    const cv = ref.current, ctx = cv.getContext(&#x22;2d&#x22;);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    let W = 0, H = 0, raf, last = performance.now(), owed = 0, elapsed = 0, fired = false, outAt = null;
+    const size = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size();
+    const lineRO = new ResizeObserver(size); lineRO.observe(cv);
+    const still = calm(), dust = [], y = 36;
+    const frame = now => {
+      const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      const x0 = 28, len = W - 56;
+      if (!hold.current) elapsed += dt;
+      const left = Math.max(0, 1 - elapsed / duration);
+      if (!hold.current && left > 0) owed += dt * DOTS;
+      if (!still) while (owed >= 1) {
+        owed -= 1;
+        dust.push({ x: x0 + len * left + Math.random() * 6, y: y + (Math.random() - .5) * 1.5,
+          vx: 3 + Math.random() * 10, vy: -4 - Math.random() * 10,
+          r: .35 + Math.random() * .45, life: 0, max: .5 + Math.random() * .6 });
+      }
+      owed = Math.min(owed, 1);
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = INK;
+      if (left > 0) ctx.fillRect(x0, y - .5, len * left, 1);
+      else if (outAt === null) outAt = now;
+      for (let i = dust.length - 1; i >= 0; i--) {
+        const d = dust[i]; d.life += dt;
+        if (d.life > d.max) { dust.splice(i, 1); continue; }
+        d.x += d.vx * dt; d.y += d.vy * dt; d.vx *= .99; d.vy *= .985;
+        ctx.globalAlpha = .85 * (1 - d.life / d.max);
+        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 7); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (outAt !== null && !fired && now - outAt > 500) { fired = true; done.current(); }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => { cancelAnimationFrame(raf); lineRO.disconnect(); };
+  }, [runKey, duration]);
+  return <canvas ref={ref} className=&#x22;line&#x22; role=&#x22;img&#x22; aria-label=&#x22;Time left for this card&#x22; />;
 }
 
 function Stamp({ i, ok, still }) {
-const p = STAMPS[i];
-return (
-<span className={&#x22;stamp&#x22; + (ok ? &#x22; ok&#x22; : &#x22;&#x22;) + (still ? &#x22; still&#x22; : &#x22;&#x22;)}
-style={{ left: p.l + &#x22;%&#x22;, top: p.t + &#x22;%&#x22;, &#x22;--r&#x22;: p.r + &#x22;deg&#x22;, &#x22;--fade&#x22;: p.fade }}>
-{ok ? &#x22;Perfect!&#x22; : &#x22;Not quite&#x22;}
-</span>
-);
+  const p = STAMPS[i];
+  return (
+    <span className={&#x22;stamp&#x22; + (ok ? &#x22; ok&#x22; : &#x22;&#x22;) + (still ? &#x22; still&#x22; : &#x22;&#x22;)}
+      style={{ left: p.l + &#x22;%&#x22;, top: p.t + &#x22;%&#x22;, &#x22;--r&#x22;: p.r + &#x22;deg&#x22;, &#x22;--fade&#x22;: p.fade }}>
+      {ok ? &#x22;Perfect!&#x22; : &#x22;Not quite&#x22;}
+    </span>
+  );
 }
 
 function Card({ q, i, look, mode, answer, result, onAnswer, onPick, setEl }) {
-const front = mode === &#x22;front&#x22;;
-const input = useRef(null);
-const answered = answer !== undefined;
-useEffect(() => { if (front && !answered && input.current) input.current.focus({ preventScroll: true }); }, [front, answered]);
-return (
-<div ref={setEl} aria-hidden={mode === &#x22;idle&#x22;}
-className={&#x22;card&#x22; + (front ? &#x22; front&#x22; : &#x22;&#x22;) + (mode === &#x22;pick&#x22; ? &#x22; pick&#x22; : &#x22;&#x22;) + (look.chosen ? &#x22; chosen&#x22; : &#x22;&#x22;) + (look.swapping ? &#x22; swapping&#x22; : &#x22;&#x22;)}
-role={mode === &#x22;pick&#x22; ? &#x22;button&#x22; : undefined} tabIndex={mode === &#x22;pick&#x22; ? 0 : -1}
-onClick={mode === &#x22;pick&#x22; ? onPick : undefined}
-onKeyDown={mode === &#x22;pick&#x22; ? e => { if (e.key === &#x22;Enter&#x22; || e.key === &#x22; &#x22;) { e.preventDefault(); onPick(); } } : undefined}
-style={{ &#x22;--c&#x22;: PALETTE[i].c, &#x22;--d&#x22;: PALETTE[i].d, transform: look.transform, zIndex: look.z, opacity: look.opacity ?? 1 }}>
-<div className=&#x22;inner&#x22;>
-<span className=&#x22;num&#x22;>{String(i + 1).padStart(2, &#x22;0&#x22;)}</span>
-<div className=&#x22;label&#x22;>{q.label}</div>
-<div className=&#x22;body&#x22;>
-<p className=&#x22;prompt&#x22;>{q.prompt}{q.hint && <span className=&#x22;hint&#x22;>{q.hint}</span>}</p>
-<div className=&#x22;ans&#x22;>
-{q.type === &#x22;choice&#x22;
-? q.options.map(o => (
-<button key={o} disabled={answered || !front} tabIndex={front && !answered ? 0 : -1}
-className={&#x22;chip&#x22; + (answered ? (answer === o ? &#x22; on&#x22; : &#x22; off&#x22;) : &#x22;&#x22;)}
-onClick={e => { e.stopPropagation(); onAnswer(o); }}>{o}</button>))
-: answered
-? <div className={&#x22;given&#x22; + (answer ? &#x22;&#x22; : &#x22; none&#x22;)}>{answer || &#x22;time's up&#x22;}</div>
-: <input ref={input} tabIndex={front ? 0 : -1} aria-label={q.prompt + &#x22;, in Spanish&#x22;} placeholder=&#x22;en español&#x22;
-onKeyDown={e => { if (e.key === &#x22;Enter&#x22; && e.currentTarget.value.trim()) onAnswer(e.currentTarget.value.trim()); }} />}
-</div>
-</div>
-<span className=&#x22;count&#x22;>{i + 1} of {QUESTIONS.length}</span>
-</div>
-{answered && <Stamp i={i} ok={result} still={mode !== &#x22;front&#x22;} />}
-</div>
-);
+  const front = mode === &#x22;front&#x22;;
+  const input = useRef(null);
+  const answered = answer !== undefined;
+  useEffect(() => { if (front && !answered && input.current) input.current.focus({ preventScroll: true }); }, [front, answered]);
+  return (
+    <div ref={setEl} aria-hidden={mode === &#x22;idle&#x22;}
+      className={&#x22;card&#x22; + (front ? &#x22; front&#x22; : &#x22;&#x22;) + (mode === &#x22;pick&#x22; ? &#x22; pick&#x22; : &#x22;&#x22;) + (look.chosen ? &#x22; chosen&#x22; : &#x22;&#x22;) + (look.swapping ? &#x22; swapping&#x22; : &#x22;&#x22;)}
+      role={mode === &#x22;pick&#x22; ? &#x22;button&#x22; : undefined} tabIndex={mode === &#x22;pick&#x22; ? 0 : -1}
+      onClick={mode === &#x22;pick&#x22; ? onPick : undefined}
+      onKeyDown={mode === &#x22;pick&#x22; ? e => { if (e.key === &#x22;Enter&#x22; || e.key === &#x22; &#x22;) { e.preventDefault(); onPick(); } } : undefined}
+      style={{ &#x22;--c&#x22;: PALETTE[i].c, &#x22;--d&#x22;: PALETTE[i].d, transform: look.transform, zIndex: look.z, opacity: look.opacity ?? 1 }}>
+      <div className=&#x22;inner&#x22;>
+        <span className=&#x22;num&#x22;>{String(i + 1).padStart(2, &#x22;0&#x22;)}</span>
+        <div className=&#x22;label&#x22;>{q.label}</div>
+        <div className=&#x22;body&#x22;>
+          <p className=&#x22;prompt&#x22;>{q.prompt}{q.hint && <span className=&#x22;hint&#x22;>{q.hint}</span>}</p>
+          <div className=&#x22;ans&#x22;>
+            {q.type === &#x22;choice&#x22;
+              ? q.options.map(o => (
+                  <button key={o} disabled={answered || !front} tabIndex={front && !answered ? 0 : -1}
+                    className={&#x22;chip&#x22; + (answered ? (answer === o ? &#x22; on&#x22; : &#x22; off&#x22;) : &#x22;&#x22;)}
+                    onClick={e => { e.stopPropagation(); onAnswer(o); }}>{o}</button>))
+              : answered
+                ? <div className={&#x22;given&#x22; + (answer ? &#x22;&#x22; : &#x22; none&#x22;)}>{answer || &#x22;time's up&#x22;}</div>
+                : <input ref={input} tabIndex={front ? 0 : -1} aria-label={q.prompt + &#x22;, in Spanish&#x22;} placeholder=&#x22;en español&#x22;
+                    onKeyDown={e => { if (e.key === &#x22;Enter&#x22; && e.currentTarget.value.trim()) onAnswer(e.currentTarget.value.trim()); }} />}
+          </div>
+        </div>
+        <span className=&#x22;count&#x22;>{i + 1} of {QUESTIONS.length}</span>
+      </div>
+      {answered && <Stamp i={i} ok={result} still={mode !== &#x22;front&#x22;} />}
+    </div>
+  );
 }
 
 function ChallengeCard({ ids }) {
-return (
-<div className=&#x22;challenge&#x22;>
-<div className=&#x22;float&#x22;>
-<div className=&#x22;cc&#x22;>
-<span className=&#x22;num&#x22;>{String(ids.length).padStart(2, &#x22;0&#x22;)}</span>
-<div className=&#x22;label&#x22;>Challenge</div>
-<ol>
-{ids.map(i => (
-<li key={i} style={{ &#x22;--c&#x22;: PALETTE[i].c, &#x22;--d&#x22;: PALETTE[i].d }}>
-<span className=&#x22;sw&#x22; />
-<span><span className=&#x22;t&#x22;>{QUESTIONS[i].label}</span><div className=&#x22;p&#x22;>{QUESTIONS[i].prompt}</div></span>
-</li>
-))}
-</ol>
-<span className=&#x22;foot&#x22;>hard topics to focus on</span>
-</div>
-</div>
-<button className=&#x22;friends&#x22; type=&#x22;button&#x22; onClick={() => {}}>Find friends with the same challenges</button>
-</div>
-);
+  return (
+    <div className=&#x22;challenge&#x22;>
+      <div className=&#x22;float&#x22;>
+        <div className=&#x22;cc&#x22;>
+          <span className=&#x22;num&#x22;>{String(ids.length).padStart(2, &#x22;0&#x22;)}</span>
+          <div className=&#x22;label&#x22;>Challenge</div>
+          <ol>
+            {ids.map(i => (
+              <li key={i} style={{ &#x22;--c&#x22;: PALETTE[i].c, &#x22;--d&#x22;: PALETTE[i].d }}>
+                <span className=&#x22;sw&#x22; />
+                <span><span className=&#x22;t&#x22;>{QUESTIONS[i].label}</span><div className=&#x22;p&#x22;>{QUESTIONS[i].prompt}</div></span>
+              </li>
+            ))}
+          </ol>
+          <span className=&#x22;foot&#x22;>hard topics to focus on</span>
+        </div>
+      </div>
+      <button className=&#x22;friends&#x22; type=&#x22;button&#x22; onClick={() => {}}>Find friends with the same challenges</button>
+    </div>
+  );
 }
 
 // binary insertion sort, one human comparison at a time; `sorted` runs easiest → hardest
 const startSort = ids => ({ sorted: [ids[0]], rest: ids.slice(2), cur: ids[1], lo: 0, hi: 1, n: 0 });
 const pairOf = st => { const other = st.sorted[(st.lo + st.hi) >> 1]; return st.n % 2 ? [st.cur, other] : [other, st.cur]; };
 function stepSort(st, easier) {
-const mid = (st.lo + st.hi) >> 1;
-let { lo, hi } = st;
-if (easier === st.cur) hi = mid; else lo = mid + 1;
-if (lo < hi) return { ...st, lo, hi, n: st.n + 1 };
-const sorted = [...st.sorted.slice(0, lo), st.cur, ...st.sorted.slice(lo)];
-if (!st.rest.length) return { sorted, done: true };
-return { sorted, rest: st.rest.slice(1), cur: st.rest[0], lo: 0, hi: sorted.length, n: st.n + 1 };
+  const mid = (st.lo + st.hi) >> 1;
+  let { lo, hi } = st;
+  if (easier === st.cur) hi = mid; else lo = mid + 1;
+  if (lo < hi) return { ...st, lo, hi, n: st.n + 1 };
+  const sorted = [...st.sorted.slice(0, lo), st.cur, ...st.sorted.slice(lo)];
+  if (!st.rest.length) return { sorted, done: true };
+  return { sorted, rest: st.rest.slice(1), cur: st.rest[0], lo: 0, hi: sorted.length, n: st.n + 1 };
 }
 
 const ALL = QUESTIONS.map((_, i) => i);
 
 export default function SpanishCards({ time = TIME }) {
-const [phase, setPhase] = useState(&#x22;play&#x22;); // play → compare → challenge
-const [order, setOrder] = useState(ALL);
-const [answers, setAnswers] = useState({});
-const [results, setResults] = useState({});
-const [holding, setHolding] = useState(false);
-const [lifted, setLifted] = useState(null);
-const [swapping, setSwapping] = useState(null);
-const [runKey, setRunKey] = useState(0);
-const [sort, setSort] = useState(null);
-const [chosen, setChosen] = useState(null);
-const [stageW, setStageW] = useState(800);
-const els = useRef([]), busy = useRef(false), side = useRef(1), stage = useRef(null), count = useRef(0);
+  const [phase, setPhase] = useState(&#x22;play&#x22;); // play → compare → challenge
+  const [order, setOrder] = useState(ALL);
+  const [answers, setAnswers] = useState({});
+  const [results, setResults] = useState({});
+  const [holding, setHolding] = useState(false);
+  const [lifted, setLifted] = useState(null);
+  const [swapping, setSwapping] = useState(null);
+  const [runKey, setRunKey] = useState(0);
+  const [sort, setSort] = useState(null);
+  const [chosen, setChosen] = useState(null);
+  const [stageW, setStageW] = useState(800);
+  const els = useRef([]), busy = useRef(false), side = useRef(1), stage = useRef(null), count = useRef(0);
 
-useEffect(() => {
-const stageRO = new ResizeObserver(([e]) => setStageW(e.contentRect.width));
-stageRO.observe(stage.current);
-return () => stageRO.disconnect();
-}, []);
+  useEffect(() => {
+    const stageRO = new ResizeObserver(([e]) => setStageW(e.contentRect.width));
+    stageRO.observe(stage.current);
+    return () => stageRO.disconnect();
+  }, []);
 
-const swap = after => {
-const id = order[0], el = els.current[id], dir = side.current;
-side.current = -dir;
-const D = calm() ? 0 : 950;
-setLifted(id); setSwapping(id);
-if (el && D) el.animate(swapFrames(id, dir), { duration: D, easing: &#x22;linear&#x22; });
-setTimeout(() => { setOrder(o => [...o.slice(1), o[0]]); setLifted(null); setRunKey(k => k + 1); }, D * .5);
-setTimeout(() => { setSwapping(null); after(); }, D + 20);
-};
+  const swap = after => {
+    const id = order[0], el = els.current[id], dir = side.current;
+    side.current = -dir;
+    const D = calm() ? 0 : 950;
+    setLifted(id); setSwapping(id);
+    if (el && D) el.animate(swapFrames(id, dir), { duration: D, easing: &#x22;linear&#x22; });
+    setTimeout(() => { setOrder(o => [...o.slice(1), o[0]]); setLifted(null); setRunKey(k => k + 1); }, D * .5);
+    setTimeout(() => { setSwapping(null); after(); }, D + 20);
+  };
 
-// value is the typed/picked answer, or null when time ran out
-const submit = value => {
-if (phase !== &#x22;play&#x22; || busy.current) return;
-busy.current = true;
-const id = order[0];
-setAnswers(a => ({ ...a, [id]: value ?? &#x22;&#x22; }));
-setResults(r => ({ ...r, [id]: value != null && isRight(QUESTIONS[id], value) }));
-setHolding(true);
-count.current += 1;
-const last = count.current >= QUESTIONS.length;
-setTimeout(() => {
-setHolding(false);
-if (last) { setPhase(&#x22;compare&#x22;); setSort(startSort(ALL)); busy.current = false; }
-else swap(() => { busy.current = false; });
-}, STAMP_HOLD);
-};
+  // value is the typed/picked answer, or null when time ran out
+  const submit = value => {
+    if (phase !== &#x22;play&#x22; || busy.current) return;
+    busy.current = true;
+    const id = order[0];
+    setAnswers(a => ({ ...a, [id]: value ?? &#x22;&#x22; }));
+    setResults(r => ({ ...r, [id]: value != null && isRight(QUESTIONS[id], value) }));
+    setHolding(true);
+    count.current += 1;
+    const last = count.current >= QUESTIONS.length;
+    setTimeout(() => {
+      setHolding(false);
+      if (last) { setPhase(&#x22;compare&#x22;); setSort(startSort(ALL)); busy.current = false; }
+      else swap(() => { busy.current = false; });
+    }, STAMP_HOLD);
+  };
 
-const pick = id => {
-if (busy.current || !sort || sort.done) return;
-busy.current = true; setChosen(id);
-setTimeout(() => {
-const next = stepSort(sort, id);
-setChosen(null); setSort(next); busy.current = false;
-if (next.done) setTimeout(() => setPhase(&#x22;challenge&#x22;), 650);
-}, 380);
-};
+  const pick = id => {
+    if (busy.current || !sort || sort.done) return;
+    busy.current = true; setChosen(id);
+    setTimeout(() => {
+      const next = stepSort(sort, id);
+      setChosen(null); setSort(next); busy.current = false;
+      if (next.done) setTimeout(() => setPhase(&#x22;challenge&#x22;), 650);
+    }, 380);
+  };
 
-// where each card sits in each phase
-const cardW = Math.min(300, stageW * 0.72);
-const cs = Math.min(0.92, (stageW - 40) / (2 * cardW + 28));
-const off = (cardW * cs) / 2 + 14;
-const pair = phase === &#x22;compare&#x22; && sort && !sort.done ? pairOf(sort) : [];
-const lookOf = i => {
-if (phase === &#x22;play&#x22;) {
-const pos = order.indexOf(i);
-return { transform: tf(rest(pos, i)), z: lifted === i ? 20 : 10 - pos, swapping: swapping === i };
-}
-if (pair.includes(i)) {
-const left = pair[0] === i;
-return { transform: tf({ x: left ? -off : off, y: 16, r: left ? -1.6 : 1.6, s: cs }), z: 15, chosen: chosen === i };
-}
-return { transform: tf({ x: 0, y: phase === &#x22;challenge&#x22; ? 80 : 30, r: TILT[i], s: cs * 0.85 }), z: 5, opacity: 0 };
-};
-const modeOf = i =>
-phase === &#x22;play&#x22; ? (order[0] === i && lifted !== i ? &#x22;front&#x22; : &#x22;idle&#x22;)
-: pair.includes(i) ? &#x22;pick&#x22; : &#x22;idle&#x22;;
+  // where each card sits in each phase
+  const cardW = Math.min(300, stageW * 0.72);
+  const cs = Math.min(0.92, (stageW - 40) / (2 * cardW + 28));
+  const off = (cardW * cs) / 2 + 14;
+  const pair = phase === &#x22;compare&#x22; && sort && !sort.done ? pairOf(sort) : [];
+  const lookOf = i => {
+    if (phase === &#x22;play&#x22;) {
+      const pos = order.indexOf(i);
+      return { transform: tf(rest(pos, i)), z: lifted === i ? 20 : 10 - pos, swapping: swapping === i };
+    }
+    if (pair.includes(i)) {
+      const left = pair[0] === i;
+      return { transform: tf({ x: left ? -off : off, y: 16, r: left ? -1.6 : 1.6, s: cs }), z: 15, chosen: chosen === i };
+    }
+    return { transform: tf({ x: 0, y: phase === &#x22;challenge&#x22; ? 80 : 30, r: TILT[i], s: cs * 0.85 }), z: 5, opacity: 0 };
+  };
+  const modeOf = i =>
+    phase === &#x22;play&#x22; ? (order[0] === i && lifted !== i ? &#x22;front&#x22; : &#x22;idle&#x22;)
+    : pair.includes(i) ? &#x22;pick&#x22; : &#x22;idle&#x22;;
 
-return (
-<section ref={stage} className=&#x22;sq&#x22; style={TEXTURES} aria-label=&#x22;Spanish cards&#x22;>
-<style>{CSS}</style>
-{phase === &#x22;play&#x22; && <TimerLine duration={time} runKey={runKey} paused={holding} onDone={() => submit(null)} />}
-{phase === &#x22;compare&#x22; && <p className=&#x22;head&#x22; key=&#x22;cmp&#x22;>Which was easier?<small>tap a card</small></p>}
-{phase === &#x22;challenge&#x22; && <p className=&#x22;head&#x22; key=&#x22;ch&#x22;>Your challenge card</p>}
-<div className=&#x22;stack&#x22;>
-{QUESTIONS.map((q, i) => (
-<Card key={i} q={q} i={i} look={lookOf(i)} mode={modeOf(i)} answer={answers[i]} result={results[i]}
-onAnswer={submit} onPick={() => pick(i)} setEl={el => (els.current[i] = el)} />
-))}
-</div>
-{phase === &#x22;challenge&#x22; && sort?.done && <ChallengeCard ids={sort.sorted.slice(-3).reverse()} />}
-</section>
-);
+  return (
+    <section ref={stage} className=&#x22;sq&#x22; style={TEXTURES} aria-label=&#x22;Spanish cards&#x22;>
+      <style>{CSS}</style>
+      {phase === &#x22;play&#x22; && <TimerLine duration={time} runKey={runKey} paused={holding} onDone={() => submit(null)} />}
+      {phase === &#x22;compare&#x22; && <p className=&#x22;head&#x22; key=&#x22;cmp&#x22;>Which was easier?<small>tap a card</small></p>}
+      {phase === &#x22;challenge&#x22; && <p className=&#x22;head&#x22; key=&#x22;ch&#x22;>Your challenge card</p>}
+      <div className=&#x22;stack&#x22;>
+        {QUESTIONS.map((q, i) => (
+          <Card key={i} q={q} i={i} look={lookOf(i)} mode={modeOf(i)} answer={answers[i]} result={results[i]}
+            onAnswer={submit} onPick={() => pick(i)} setEl={el => (els.current[i] = el)} />
+        ))}
+      </div>
+      {phase === &#x22;challenge&#x22; && sort?.done && <ChallengeCard ids={sort.sorted.slice(-3).reverse()} />}
+    </section>
+  );
 }
 "
-  editable
+  editable={false}
 />
 
 For the edtech app, I'm feeling very inspired by these [efficient sort algorithm](https://vm.tiktok.com/ZN8xV1tBC/) videos on TikTok. I love how they make it feel fun to sort things – Beli (the restaurant review app) uses a similar approach for rating places. I'm thinking something like that could be a really fun way to help learners self-declare and own where they're at with the things they're studying. It could even be a fun way to find friends focusing on the same things, and maybe even form study groups around them!
