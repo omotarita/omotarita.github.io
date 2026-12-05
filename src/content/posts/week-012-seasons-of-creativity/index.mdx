@@ -81,9 +81,9 @@ const TEXTURES = {
 // ---- styles, all scoped under .sq ----
 const CSS = `
 .sq{--bg:#f6f4ef;--ink:#2c2c2c;--grey:#6e6e6e;--stamp:#262626;--ease:cubic-bezier(.2,.7,.2,1);
-  position:relative;height:40vh;min-height:260px;max-height:560px;overflow:hidden;isolation:isolate;
+  position:relative;height:55vh;min-height:260px;max-height:560px;overflow:hidden;isolation:isolate;
   background:var(--bg) var(--sq-paper);color:var(--ink);font:14px/1.55 var(--font-mono),ui-monospace,monospace}
-@media(min-width:761px){.sq{height:calc(40vh / var(--zoom-desktop,1))}} /* the site zooms desktop, so undo it to get a true 40% */
+@media(min-width:761px){.sq{height:calc(55vh / var(--zoom-desktop,1))}} /* the site zooms desktop, so undo it to get a true 55% */
 .sq .rig{position:absolute;left:0;top:0;transform-origin:0 0}
 .sq .restart{position:absolute;right:12px;bottom:10px;z-index:5;padding:3px 9px;border-radius:3px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:transparent;font-size:11px;letter-spacing:.06em;color:var(--grey);opacity:.6;cursor:pointer;transition:opacity .2s}
 .sq .restart:hover,.sq .restart:focus-visible{opacity:1;outline:none;border-color:var(--ink)}
