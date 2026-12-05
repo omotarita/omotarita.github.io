@@ -28,6 +28,8 @@ When I got home, I worked on some bits for my friend's apps. I'm still in the re
 // ---- content and settings ----
 const TIME = 30;          // seconds per card (override with the `time` prop)
 const STAMP_HOLD = 1200;  // ms a stamped card stays up before it moves on
+const STRIP = 28;         // px kept clear along the bottom for the Restart button
+const DESIGN_H = 560;     // the cards are laid out at this height, then scaled to the stage
 const DOTS = 8;           // ink dust shed per second by the timer line
 const INK = &#x22;#2c2c2c&#x22;;
 
@@ -78,16 +80,19 @@ const TEXTURES = {
 
 // ---- styles, all scoped under .sq ----
 const CSS = `
-@import url(&#x22;https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600;700&display=swap&#x22;);
 .sq{--bg:#f6f4ef;--ink:#2c2c2c;--grey:#6e6e6e;--stamp:#262626;--ease:cubic-bezier(.2,.7,.2,1);
-  position:relative;height:clamp(620px,100svh,800px);overflow:hidden;isolation:isolate;
-  background:var(--bg) var(--sq-paper);color:var(--ink);font:14px/1.55 &#x22;Spline Sans Mono&#x22;,ui-monospace,monospace}
+  position:relative;height:40vh;min-height:260px;max-height:560px;overflow:hidden;isolation:isolate;
+  background:var(--bg) var(--sq-paper);color:var(--ink);font:14px/1.55 var(--font-mono),ui-monospace,monospace}
+@media(min-width:761px){.sq{height:calc(40vh / var(--zoom-desktop,1))}} /* the site zooms desktop, so undo it to get a true 40% */
+.sq .rig{position:absolute;left:0;top:0;transform-origin:0 0}
+.sq .restart{position:absolute;right:12px;bottom:10px;z-index:5;padding:3px 9px;border-radius:3px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:transparent;font-size:11px;letter-spacing:.06em;color:var(--grey);opacity:.6;cursor:pointer;transition:opacity .2s}
+.sq .restart:hover,.sq .restart:focus-visible{opacity:1;outline:none;border-color:var(--ink)}
 .sq *{box-sizing:border-box;min-width:0}
 .sq button,.sq input{font:inherit;color:inherit}
 .sq .line{position:absolute;inset:0 0 auto 0;width:100%;height:80px;display:block}
 .sq .head{position:absolute;top:22px;left:0;right:0;text-align:center;margin:0;font-size:15px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;animation:sq-rise .6s var(--ease) both}
 .sq .head small{display:block;margin-top:8px;font-size:11px;letter-spacing:.2em;color:var(--grey);font-weight:400}
-.sq .stack{position:absolute;left:50%;top:54%;width:min(300px,72vw);aspect-ratio:5/7;transform:translate(-50%,-50%)}
+.sq .stack{position:absolute;left:50%;top:54%;width:300px;aspect-ratio:5/7;transform:translate(-50%,-50%)}
 .sq .card{position:absolute;inset:0;border-radius:10px;background-color:var(--c);background-image:var(--sq-paper),var(--sq-fleck);background-size:300px,220px;
   box-shadow:0 0 0 1px color-mix(in srgb,var(--d) 14%,transparent);transition:transform .65s var(--ease),opacity .45s var(--ease);will-change:transform}
 .sq .card.swapping{transition:none}
@@ -98,7 +103,7 @@ const CSS = `
 .sq .num{grid-column:1;grid-row:1;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--d);border-radius:3px;color:var(--d);font-size:12px;font-weight:600}
 .sq .label{grid-column:1;grid-row:2 / 4;justify-self:center;margin-top:14px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:19px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--d);line-height:1;white-space:nowrap}
 .sq .body{grid-column:2;grid-row:1 / 3;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:4px 0 18px;height:100%}
-.sq .prompt{font-size:clamp(26px,7.5vw,30px);line-height:1.08;font-weight:600;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.sq .prompt{font-size:30px;line-height:1.08;font-weight:600;letter-spacing:-.01em;text-wrap:balance;margin:0}
 .sq .hint{display:block;font-size:13px;color:var(--grey);margin-top:6px;letter-spacing:.14em;font-weight:500}
 .sq .count{grid-column:2;grid-row:3;justify-self:end;font-size:11px;color:var(--d);letter-spacing:.06em}
 .sq .ans{width:100%;display:flex;gap:12px}
@@ -119,9 +124,9 @@ const CSS = `
   animation:sq-thud .42s cubic-bezier(.3,1.4,.5,1) both}
 .sq .stamp.ok{font-size:22px}
 .sq .stamp.still{animation:none;opacity:.8;transform:rotate(var(--r))}
-.sq .challenge{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:28px;animation:sq-rise .8s var(--ease) both}
+.sq .challenge{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:28px;animation:sq-rise .8s var(--ease) both}
 .sq .float{animation:sq-hover 6.5s ease-in-out infinite}
-.sq .cc{--d:var(--ink);width:min(300px,72vw);aspect-ratio:5/7;border-radius:10px;background:#fefdfb;background-image:var(--sq-paper),var(--sq-fleck);background-size:300px,220px;
+.sq .cc{--d:var(--ink);width:300px;aspect-ratio:5/7;border-radius:10px;background:#fefdfb;background-image:var(--sq-paper),var(--sq-fleck);background-size:300px,220px;
   box-shadow:0 0 0 1px rgba(0,0,0,.08);display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto 1fr auto;column-gap:18px;padding:26px 24px 22px 22px;position:relative}
 .sq .cc .label{grid-row:2 / 3;align-self:start}
 .sq .cc ol{grid-column:2;grid-row:1 / 3;list-style:none;margin:0;padding:4px 0 0;display:grid;align-content:start}
@@ -218,11 +223,11 @@ function Stamp({ i, ok, still }) {
   );
 }
 
-function Card({ q, i, look, mode, answer, result, onAnswer, onPick, setEl }) {
+function Card({ q, i, look, mode, active, answer, result, onAnswer, onPick, setEl }) {
   const front = mode === &#x22;front&#x22;;
   const input = useRef(null);
   const answered = answer !== undefined;
-  useEffect(() => { if (front && !answered && input.current) input.current.focus({ preventScroll: true }); }, [front, answered]);
+  useEffect(() => { if (front && !answered && active && input.current) input.current.focus({ preventScroll: true }); }, [front, answered, active]);
   return (
     <div ref={setEl} aria-hidden={mode === &#x22;idle&#x22;}
       className={&#x22;card&#x22; + (front ? &#x22; front&#x22; : &#x22;&#x22;) + (mode === &#x22;pick&#x22; ? &#x22; pick&#x22; : &#x22;&#x22;) + (look.chosen ? &#x22; chosen&#x22; : &#x22;&#x22;) + (look.swapping ? &#x22; swapping&#x22; : &#x22;&#x22;)}
@@ -292,7 +297,7 @@ function stepSort(st, easier) {
 
 const ALL = QUESTIONS.map((_, i) => i);
 
-function SpanishCards({ time = TIME }) {
+function Game({ time = TIME, startSeen = false, onRestart }) {
   const [phase, setPhase] = useState(&#x22;play&#x22;); // play → compare → challenge
   const [order, setOrder] = useState(ALL);
   const [answers, setAnswers] = useState({});
@@ -303,14 +308,22 @@ function SpanishCards({ time = TIME }) {
   const [runKey, setRunKey] = useState(0);
   const [sort, setSort] = useState(null);
   const [chosen, setChosen] = useState(null);
-  const [stageW, setStageW] = useState(800);
+  const [box, setBox] = useState({ w: 800, h: DESIGN_H });
+  const [seen, setSeen] = useState(startSeen); // the timer waits until the cards are scrolled into view
   const els = useRef([]), busy = useRef(false), side = useRef(1), stage = useRef(null), count = useRef(0);
 
   useEffect(() => {
-    const stageRO = new ResizeObserver(([e]) => setStageW(e.contentRect.width));
+    const stageRO = new ResizeObserver(([e]) => setBox({ w: e.contentRect.width, h: e.contentRect.height }));
     stageRO.observe(stage.current);
     return () => stageRO.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (seen) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.5 });
+    io.observe(stage.current);
+    return () => io.disconnect();
+  }, [seen]);
 
   const swap = after => {
     const id = order[0], el = els.current[id], dir = side.current;
@@ -350,8 +363,10 @@ function SpanishCards({ time = TIME }) {
   };
 
   // where each card sits in each phase
-  const cardW = Math.min(300, stageW * 0.72);
-  const cs = Math.min(0.92, (stageW - 40) / (2 * cardW + 28));
+  const sc = Math.min(1, (box.h - STRIP) / DESIGN_H) || 1;   // scale of the whole card rig
+  const rigW = box.w / sc;
+  const cardW = Math.min(300, rigW * 0.72);
+  const cs = Math.min(0.92, (rigW - 40) / (2 * cardW + 28));
   const off = (cardW * cs) / 2 + 14;
   const pair = phase === &#x22;compare&#x22; && sort && !sort.done ? pairOf(sort) : [];
   const lookOf = i => {
@@ -372,18 +387,27 @@ function SpanishCards({ time = TIME }) {
   return (
     <section ref={stage} className=&#x22;sq&#x22; style={TEXTURES} aria-label=&#x22;Spanish cards&#x22;>
       <style>{CSS}</style>
-      {phase === &#x22;play&#x22; && <TimerLine duration={time} runKey={runKey} paused={holding} onDone={() => submit(null)} />}
-      {phase === &#x22;compare&#x22; && <p className=&#x22;head&#x22; key=&#x22;cmp&#x22;>Which was easier?<small>tap a card</small></p>}
-      {phase === &#x22;challenge&#x22; && <p className=&#x22;head&#x22; key=&#x22;ch&#x22;>Your challenge card</p>}
-      <div className=&#x22;stack&#x22;>
-        {QUESTIONS.map((q, i) => (
-          <Card key={i} q={q} i={i} look={lookOf(i)} mode={modeOf(i)} answer={answers[i]} result={results[i]}
-            onAnswer={submit} onPick={() => pick(i)} setEl={el => (els.current[i] = el)} />
-        ))}
+      <div className=&#x22;rig&#x22; style={{ width: rigW, height: DESIGN_H, transform: `scale(${sc})` }}>
+        {phase === &#x22;play&#x22; && <TimerLine duration={time} runKey={runKey} paused={holding || !seen} onDone={() => submit(null)} />}
+        {phase === &#x22;compare&#x22; && <p className=&#x22;head&#x22; key=&#x22;cmp&#x22;>Which was easier?<small>tap a card</small></p>}
+        {phase === &#x22;challenge&#x22; && <p className=&#x22;head&#x22; key=&#x22;ch&#x22;>Your challenge card</p>}
+        <div className=&#x22;stack&#x22;>
+          {QUESTIONS.map((q, i) => (
+            <Card key={i} q={q} i={i} look={lookOf(i)} mode={modeOf(i)} active={seen} answer={answers[i]} result={results[i]}
+              onAnswer={submit} onPick={() => pick(i)} setEl={el => (els.current[i] = el)} />
+          ))}
+        </div>
+        {phase === &#x22;challenge&#x22; && sort?.done && <ChallengeCard ids={sort.sorted.slice(-3).reverse()} />}
       </div>
-      {phase === &#x22;challenge&#x22; && sort?.done && <ChallengeCard ids={sort.sorted.slice(-3).reverse()} />}
+      <button type=&#x22;button&#x22; className=&#x22;restart&#x22; aria-label=&#x22;Restart the cards from the beginning&#x22; onClick={onRestart}>Restart</button>
     </section>
   );
+}
+
+// Restart: remounting resets every piece of state, and the timer restarts straight away.
+function SpanishCards(props) {
+  const [run, setRun] = useState(0);
+  return <Game key={run} {...props} startSeen={run > 0} onRestart={() => setRun(r => r + 1)} />;
 }
 
 render(<SpanishCards />);
