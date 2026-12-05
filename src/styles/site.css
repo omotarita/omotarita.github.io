@@ -117,7 +117,7 @@ html.intro .tw .board, html.intro #doc { visibility: hidden; }
 .post.open .pc { grid-template-rows: 1fr; }
 .pci { overflow: hidden; min-height: 0; }
 .in { padding: 6px 0 18px; }
-.in > * { opacity: 0; transform: translateY(12px); transition: opacity 0.5s ease, transform 0.7s var(--motion-ease); }
+.in > * { max-width: 640px; opacity: 0; transform: translateY(12px); transition: opacity 0.5s ease, transform 0.7s var(--motion-ease); }
 .post.open .in > * { opacity: 1; transform: none; }
 .in p { text-align: justify; hyphens: auto; max-width: 640px; margin-bottom: 14px; }
 .in img { max-width: 100%; height: auto; }
