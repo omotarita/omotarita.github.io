@@ -39,7 +39,7 @@ const INK = &#x22;#2c2c2c&#x22;;
 const QUESTIONS = [
   { label: &#x22;Greeting&#x22;,         prompt: &#x22;My name is&#x22;, type: &#x22;text&#x22;,   answers: [&#x22;me llamo&#x22;, &#x22;mi nombre es&#x22;] },
   { label: &#x22;Gender & article&#x22;, prompt: &#x22;___ casa&#x22;,   type: &#x22;choice&#x22;, options: [&#x22;el&#x22;, &#x22;la&#x22;], answers: [&#x22;la&#x22;] },
-  { label: &#x22;Ser vs estar&#x22;,     prompt: &#x22;I am&#x22;,       type: &#x22;text&#x22;,   answers: [&#x22;soy&#x22;, &#x22;estoy&#x22;, &#x22;yo soy&#x22;, &#x22;yo estoy&#x22;] },
+  { label: &#x22;Ser vs estar&#x22;,     prompt: &#x22;I am a girl&#x22;, type: &#x22;text&#x22;,   answers: [&#x22;soy una chica&#x22;, &#x22;soy una niña&#x22;, &#x22;yo soy una chica&#x22;, &#x22;yo soy una niña&#x22;] },
   { label: &#x22;Numbers&#x22;,          prompt: &#x22;11&#x22;,         type: &#x22;text&#x22;,   answers: [&#x22;once&#x22;] },
   { label: &#x22;Present tense&#x22;,    prompt: &#x22;I talk&#x22;, hint: &#x22;hablar&#x22;, type: &#x22;text&#x22;, answers: [&#x22;hablo&#x22;, &#x22;yo hablo&#x22;] },
 ];
@@ -124,7 +124,7 @@ const CSS = `
   animation:sq-thud .42s cubic-bezier(.3,1.4,.5,1) both}
 .sq .stamp.ok{font-size:22px}
 .sq .stamp.still{animation:none;opacity:.8;transform:rotate(var(--r))}
-.sq .challenge{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:28px;animation:sq-rise .8s var(--ease) both}
+.sq .challenge{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:20px;animation:sq-rise .8s var(--ease) both}
 .sq .float{animation:sq-hover 6.5s ease-in-out infinite}
 .sq .cc{--d:var(--ink);width:300px;aspect-ratio:5/7;border-radius:10px;background:#fefdfb;background-image:var(--sq-paper),var(--sq-fleck);background-size:300px,220px;
   box-shadow:0 0 0 1px rgba(0,0,0,.08);display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto 1fr auto;column-gap:18px;padding:26px 24px 22px 22px;position:relative}
@@ -389,8 +389,8 @@ function Game({ time = TIME, startSeen = false, onRestart }) {
       <style>{CSS}</style>
       <div className=&#x22;rig&#x22; style={{ width: rigW, height: DESIGN_H, transform: `scale(${sc})` }}>
         {phase === &#x22;play&#x22; && <TimerLine duration={time} runKey={runKey} paused={holding || !seen} onDone={() => submit(null)} />}
-        {phase === &#x22;compare&#x22; && <p className=&#x22;head&#x22; key=&#x22;cmp&#x22;>Which was easier?<small>tap a card</small></p>}
-        {phase === &#x22;challenge&#x22; && <p className=&#x22;head&#x22; key=&#x22;ch&#x22;>Your challenge card</p>}
+        {phase === &#x22;compare&#x22; && <div className=&#x22;head&#x22; key=&#x22;cmp&#x22;>Which was easier?<small>tap a card</small></div>}
+        {phase === &#x22;challenge&#x22; && <div className=&#x22;head&#x22; key=&#x22;ch&#x22;>Your challenge card</div>}
         <div className=&#x22;stack&#x22;>
           {QUESTIONS.map((q, i) => (
             <Card key={i} q={q} i={i} look={lookOf(i)} mode={modeOf(i)} active={seen} answer={answers[i]} result={results[i]}
