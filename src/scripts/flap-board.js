@@ -27,7 +27,8 @@ class FlapBoard extends HTMLElement {
     });
     this.labels();
     setInterval(() => this.tick(), 9000);
-    addEventListener('resize', () => this.align());
+    let raf = 0;
+    addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => this.align()); }, { passive: true });
   }
 
   pad(w) { return w.toUpperCase().padEnd(this.n, ' ').slice(0, this.n); }

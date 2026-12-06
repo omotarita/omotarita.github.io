@@ -55,11 +55,26 @@ document.addEventListener('astro:before-preparation', (ev) => {
   }
 });
 
+/* Scripts parsed in the incoming document never run when inserted (they are flagged "already started"),
+   which left the Astro island runtime undefined and every snippet blank. Re-create them so they execute. */
+function revive(node) {
+  const fresh = (old) => {
+    const s = document.createElement('script');
+    for (const a of old.attributes) s.setAttribute(a.name, a.value);
+    s.textContent = old.textContent;
+    return s;
+  };
+  if (node.nodeType !== 1) return node;
+  if (node.tagName === 'SCRIPT') return fresh(node);
+  node.querySelectorAll('script').forEach((old) => old.replaceWith(fresh(old)));
+  return node;
+}
+
 document.addEventListener('astro:before-swap', (ev) => {
   const nd = ev.newDocument.getElementById('doc');
   if (!nd || !$('#doc')) return; // not a site page: default swap
   const info = { title: nd.dataset.title, partner: nd.dataset.partner, partnerHref: nd.dataset.partnerHref, page: ev.newDocument.body.dataset.page };
-  const nodes = [...nd.childNodes].map((n) => document.adoptNode(n));
+  const nodes = [...nd.childNodes].map((n) => revive(document.adoptNode(n)));
   ev.swap = () => {
     swapFunctions.deselectScripts(ev.newDocument);
     swapFunctions.swapRootAttributes(ev.newDocument);

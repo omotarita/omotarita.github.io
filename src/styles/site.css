@@ -124,7 +124,7 @@ html.intro .tw .board, html.intro #doc { visibility: hidden; }
 
 /* live code snippets in posts */
 .live-code { max-width: 640px; margin: 1rem 0; border: 1px solid rgb(96 94 89 / 0.3); border-radius: 6px; overflow: hidden; font-family: var(--font-sans); }
-.live-code-preview { padding: 0.75rem; background: #fff; }
+.live-code-preview { padding: 0.75rem; background: #fff; min-height: 8rem; }
 .live-code-editor { display: block; width: 100%; margin: 0; padding: 0.75rem; border: 0; border-top: 1px solid rgb(96 94 89 / 0.3); background: #252525; color: #f1efe8; font: 0.8rem/1.5 var(--font-mono); overflow-x: auto; }
 .live-code-textarea { min-height: 8rem; resize: vertical; }
 .live-code-error { color: #b3261e; font: 0.8rem var(--font-mono); white-space: pre-wrap; }
@@ -146,8 +146,12 @@ html.intro .tw .board, html.intro #doc { visibility: hidden; }
      (step = 46% of width, as on desktop); screen width only changes how many stamps are visible. */
   .side { position: absolute; bottom: auto; width: 100%; height: 84px; }
   .side svg { width: 84px; height: 71px; left: calc(14px + var(--i) * 39px); bottom: auto; top: calc(6px + var(--ds)); }
-  .wrap { top: 0; align-content: start; padding: 116px 20px 24px 38px; }
+  /* the block (board + page content) is centred with equal side gutters; the board stays flush-left with the text */
+  .wrap { top: 0; align-content: start; grid-template-columns: min(100%, 640px); justify-content: center; padding: 116px 24px 24px; }
   .tw { font-size: min(36px, 9vw); }
+  .about { margin-inline: auto; }
+  .copy-link { left: -14px; }
+  .sparkle { left: -30px; }
 }
 .post { margin-bottom: 4px; scroll-margin-top: 20px; }
 

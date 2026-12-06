@@ -30,7 +30,7 @@ const secret = [
     <p class="p" data-tw-block><span class="plain-copy">I love a chat – so if any of this resonates, do </span><Hw text="reach out" image="image-15" href="mailto:omotarita@gmail.com" icon={img('beep-me.jpg')} /><span class="plain-copy">.</span></p>
     <div class="content-right" data-tw-skip aria-hidden="true">
       {secret.map(([id, file, , , h]) => (
-        <img src={img(file)} alt="" class="secret-image" id={id} style={`height:${h}px`} />
+        <img src={img(file)} alt="" loading="lazy" decoding="async" class="secret-image" id={id} style={`height:${h}px`} />
       ))}
     </div>
   </div>

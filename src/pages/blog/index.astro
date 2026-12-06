@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import LiveCode from '../../components/LiveCode.astro';
+import LazyImg from '../../components/LazyImg.astro';
 import Letters from '../../components/Letters.astro';
 
 const entries = (await getCollection('posts')).sort(
@@ -25,7 +26,7 @@ const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', ye
         <div class="pc" data-tw-skip>
           <div class="pci">
             <div class="in">
-              <Content components={{ LiveCode }} />
+              <Content components={{ LiveCode, img: LazyImg }} />
             </div>
           </div>
         </div>
